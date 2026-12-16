@@ -260,14 +260,15 @@ map.on('popupopen',e=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;ALL=d.listings;RECENT=d.recent_runs||[];TODAY=d.today;
   const order=['千代田区','中央区','港区','新宿区','文京区','台東区','墨田区','江東区','品川区','目黒区','大田区','世田谷区','渋谷区','中野区','杉並区','豊島区','北区','荒川区','板橋区','練馬区','足立区','葛飾区','江戸川区'];
-  WARDS=order.filter(w=>ALL.some(r=>r.ward===w));const ws=store.get('wsel',null);WSEL=new Set(Array.isArray(ws)?ws.filter(w=>WARDS.includes(w)):WARDS);
+  WARDS=order;const EMPTY=WARDS.filter(w=>!ALL.some(r=>r.ward===w));   // 物件0件の区（練馬区など）も表示し、常に選択済み扱い
+  const ws=store.get('wsel',null);WSEL=new Set(Array.isArray(ws)?[...ws.filter(w=>WARDS.includes(w)),...EMPTY]:WARDS);
   const dv=(d.conditions||{})['地図の初期表示']||{};
   const setDef=(id,v)=>{if(v==null)return;$(id).value=String(v);DEF[id]=$(id).value};
   setDef('fMadori',{'1LDK':'1LDK','2LDK':'2LDK','3LDK':'3LDK','2LDK以上':'2LDK+','すべて':''}[dv['間取り']]);
   setDef('fFloor',dv['階数_以上']);setDef('fRentMin',dv['家賃下限_万円']);setDef('fSk',dv['首都高入口まで_km以内']);
   setDef('fTeiki',{'普通借家のみ':'futsu','定期借家のみ':'teiki','すべて':''}[dv['借家']]);
   FACT={...DEF};const my=store.get('mydef',null);if(my&&my.f){FIDS.forEach(id=>{if(id!=='fName'&&my.f[id]!=null)DEF[id]=my.f[id]});$('clearDef').hidden=false}
-  if(!store.get('filters',null)){FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});if(my&&Array.isArray(my.w)&&ws==null)WSEL=new Set(my.w.filter(w=>WARDS.includes(w)))}
+  if(!store.get('filters',null)){FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});if(my&&Array.isArray(my.w)&&ws==null)WSEL=new Set([...my.w.filter(w=>WARDS.includes(w)),...EMPTY])}
   const st=store.get('filters',null);if(st)FIDS.forEach(id=>{if(st[id]==null)return;const e=$(id);if(e.type==='checkbox')e.checked=st[id];else e.value=st[id]});
   $('upd').textContent=`最終更新 ${d.updated}（本日${d.run_idx}回目）`;
   if(window.innerWidth<900){$('filters').classList.add('closed');$('ftoggle').textContent='絞り込み ▼'}
