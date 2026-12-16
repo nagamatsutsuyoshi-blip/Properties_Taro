@@ -22,11 +22,11 @@ button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radiu
 button.primary{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
-.filters{display:grid;gap:8px;padding-top:10px}
+.filters{display:grid;gap:8px;padding-top:10px;max-height:calc(100dvh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:8px}
 .fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
 .fgroup:first-child{border-top:0;padding-top:0}
 .ftitle{font-weight:700;font-size:13px;width:5.5em;flex:none;color:var(--mute)}
-@media(max-width:600px){.ftitle{width:100%}}
+
 .filters.closed{display:none}
 .filters label{display:flex;gap:6px;align-items:center;background:var(--chip);padding:4px 10px;border-radius:12px;font-size:14px;min-height:44px}
 select,input[type=number],input[type=search]{font:inherit;font-size:16px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:36px}
@@ -61,6 +61,8 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height
 .leaflet-popup-content b.pp{font-size:16px}
 @media(max-width:899px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) minmax(0,1fr)}#mapwrap{order:-1}#side{border-right:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+header{position:relative;z-index:1000;background:var(--bg)}
+@media(max-width:600px){.ftitle{width:100%;font-size:12px}.filters{gap:6px;max-height:calc(100dvh - 110px)}.fgroup{gap:6px}.filters label{font-size:12.5px;padding:3px 8px;min-height:38px;gap:4px}.filters select,.filters input[type=number],.filters input[type=search]{font-size:14px;padding:3px 6px;min-height:32px}.filters input[type=number]{width:4em}.filters button{font-size:13px;min-height:36px;padding:4px 12px}h1{font-size:17px}.upd{font-size:11.5px}.panel label{min-height:34px}}
 </style>
 </head>
 <body>
