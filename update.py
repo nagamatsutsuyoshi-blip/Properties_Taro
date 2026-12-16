@@ -342,7 +342,7 @@ def write_outputs(master, state):
     cols = [('no', 'No'), ('status', '掲載状態'), ('added', '追加日'), ('name', '物件名'), ('addr', '所在地'), ('total', '家賃(管理費込)'), ('rent', '賃料'), ('adm', '管理費'),
             ('madori', '間取り'), ('area', '専有面積'), ('floor_txt', '階/階建'), ('age_num', '築年数'), ('station', '最寄駅'), ('walk', '徒歩(分)'), ('nb_min', '日本橋まで(分)'), ('nb_transfer', '日本橋まで乗換(回)'),
             ('shutoko_km', '首都高入口まで(km・道路換算)'), ('shutoko_name', '最寄り首都高入口'), ('contract', '借家条件'), ('shiki', '敷金'), ('rei', '礼金'), ('pet', 'ペット'),
-            ('rooms_raw', '間取り詳細'), ('ldk', 'LDK帖'), ('reform', 'リフォーム'), ('ended', '掲載終了日'), ('url', 'URL'), ('note', '備考')]
+            ('rooms_raw', '間取り詳細'), ('ldk', 'LDK帖'), ('room_max', '最大居室(帖)'), ('reform', 'リフォーム'), ('ended', '掲載終了日'), ('url', 'URL'), ('note', '備考')]
     with open(P('docs', 'listings.csv'), 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.writer(f); w.writerow([c[1] for c in cols])
         for m in rows: w.writerow([m.get(c[0], '') if m.get(c[0]) is not None else '' for c in cols])
