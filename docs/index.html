@@ -79,6 +79,7 @@ header,#side{zoom:var(--z,1)}
 #outbox.shut #outBody{display:none}
 .topsearch{width:13em;font-size:14px;min-height:36px;padding:4px 10px;border-radius:999px}
 @media(max-width:700px){.topctl{width:100%;justify-content:flex-end}.topsearch{flex:1;width:auto;min-width:0}}
+.defmsg{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -93,7 +94,7 @@ header,#side{zoom:var(--z,1)}
 <div class="panel" id="wardPanel"><button type="button" id="wAll">全選択</button><button type="button" id="wNone">全解除</button><span id="wardList" style="display:contents"></span></div></div>
 <div class="fgroup"><button type="button" class="ftitle" data-g="アクセス" aria-expanded="true">▼ アクセス</button><label>駅徒歩 <input id="fWalk" type="number" min="1" max="10" step="1" value="10">分以内</label><label>日本橋まで <select id="fNb"><option value="30">30分以内</option><option value="25">25分以内</option><option value="20">20分以内</option><option value="15">15分以内</option><option value="10">10分以内</option></select></label><label>日本橋まで乗換 <select id="fTr"><option value="9">すべて</option><option value="0">乗換なし</option><option value="1">1回以内</option><option value="2">2回以内</option></select></label><label>首都高入口まで <select id="fSk"><option value="3" selected>3km以内</option><option value="2.5">2.5km以内</option><option value="2">2km以内</option><option value="1.5">1.5km以内</option><option value="1">1km以内</option><option value="99">指定なし</option></select></label></div>
 <div class="fgroup"><button type="button" class="ftitle" data-g="間取り" aria-expanded="true">▼ 間取り</button><label>間取り <select id="fMadori"><option value="">すべて</option><option value="1LDK">1LDK</option><option value="2D">2K・2DK</option><option value="2LDK" selected>2LDK</option><option value="2LDK+">2LDK以上</option><option value="3LDK">3LDK</option><option value="4+">4部屋以上</option></select></label><label>LDK <input id="fLdk" type="number" min="0" max="40" step="0.5" placeholder="--">帖以上</label><label>一番大きい部屋（LDK除く） <input id="fRoomMax" type="number" min="0" max="30" step="0.5" placeholder="--">帖以上</label></div>
-<div class="fgroup"><button type="button" class="ftitle" data-g="表示" aria-expanded="true">▼ 表示</button><label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label><label>掲載 <select id="fStatus"><option value="live" selected>掲載中</option><option value="pending">直近で見つからない</option><option value="ended">掲載終了</option><option value="all">すべて</option></select></label><label>ピン色 <select id="fColor"><option value="age">築年数</option><option value="rent">家賃</option></select></label><button type="button" id="reset">条件を初期値に戻す</button></div>
+<div class="fgroup"><button type="button" class="ftitle" data-g="表示" aria-expanded="true">▼ 表示</button><label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label><label>掲載 <select id="fStatus"><option value="live" selected>掲載中</option><option value="pending">直近で見つからない</option><option value="ended">掲載終了</option><option value="all">すべて</option></select></label><label>ピン色 <select id="fColor"><option value="age">築年数</option><option value="rent">家賃</option></select></label><button type="button" id="reset">条件を初期値に戻す</button><button type="button" id="setDef">今の条件を初期値にする</button><button type="button" id="clearDef" hidden>初期値を最初の設定に戻す</button><span id="defMsg" class="defmsg"></span></div>
 </div>
 </header>
 <main>
@@ -117,7 +118,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const man=v=>(v/10000).toFixed(1).replace(/\.0$/,'')+'万円';
 const norm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let D=null,ALL=[],RECENT=[],TODAY='',WARDS=[],WSEL=null,SEL=new Set(store.get('sel',[])),SHOWN=100,VIS=[],LIST=[];
+let FACT={},D=null,ALL=[],RECENT=[],TODAY='',WARDS=[],WSEL=null,SEL=new Set(store.get('sel',[])),SHOWN=100,VIS=[],LIST=[];
 const FIDS=['fName','fMadori','fRentMin','fRent','fTr','fArea','fFloor','fWalk','fNb','fSk','fAge','fNew','fTeiki','fStatus','fPet','fLdk','fRoomMax','fColor','sort'];
 const DEF={};FIDS.forEach(id=>{const e=$(id);DEF[id]=e.type==='checkbox'?e.checked:e.value});
 
@@ -235,7 +236,10 @@ $('ftoggle').addEventListener('click',()=>{const f=$('filters');f.classList.togg
 $('wardBtn').addEventListener('click',()=>{$('wardPanel').classList.toggle('open');render();setTimeout(()=>map.invalidateSize(),50)});
 $('wAll').addEventListener('click',()=>{WSEL=new Set(WARDS);store.set('wsel',[...WSEL]);render()});
 $('wNone').addEventListener('click',()=>{WSEL=new Set();store.set('wsel',[]);render()});
-$('reset').addEventListener('click',()=>{FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});store.set('filters',null);WSEL=new Set(WARDS);store.set('wsel',null);render()});
+$('reset').addEventListener('click',()=>{FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});store.set('filters',null);const my=store.get('mydef',null);WSEL=new Set(my&&Array.isArray(my.w)?my.w.filter(w=>WARDS.includes(w)):WARDS);store.set('wsel',null);render()});
+const defMsg=t=>{$('defMsg').textContent=t;setTimeout(()=>{$('defMsg').textContent=''},3000)};
+$('setDef').addEventListener('click',()=>{if(!confirm('今の絞り込み条件（区の選択を含む）を初期値にします。\n「条件を初期値に戻す」を押したときや、次に開いたときにこの条件になります。'))return;const f={};FIDS.forEach(id=>{if(id==='fName')return;const e=$(id);f[id]=e.type==='checkbox'?e.checked:e.value;DEF[id]=f[id]});store.set('mydef',{f,w:WSEL.size===WARDS.length?null:[...WSEL]});$('clearDef').hidden=false;defMsg('初期値に設定しました')});
+$('clearDef').addEventListener('click',()=>{if(!confirm('自分で設定した初期値を消して、最初の設定（2LDK・2階以上・家賃20〜30万など）に戻しますか？'))return;store.set('mydef',null);Object.assign(DEF,FACT);$('clearDef').hidden=true;$('reset').click();defMsg('最初の設定に戻しました')});
 $('selAll').addEventListener('click',()=>{LIST.forEach(r=>SEL.add(r.no));render()});
 $('fBounds').addEventListener('change',()=>{SHOWN=100;refreshList()});
 $('selNone').addEventListener('click',()=>{SEL.clear();render()});
@@ -262,6 +266,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   setDef('fMadori',{'1LDK':'1LDK','2LDK':'2LDK','3LDK':'3LDK','2LDK以上':'2LDK+','すべて':''}[dv['間取り']]);
   setDef('fFloor',dv['階数_以上']);setDef('fRentMin',dv['家賃下限_万円']);setDef('fSk',dv['首都高入口まで_km以内']);
   setDef('fTeiki',{'普通借家のみ':'futsu','定期借家のみ':'teiki','すべて':''}[dv['借家']]);
+  FACT={...DEF};const my=store.get('mydef',null);if(my&&my.f){FIDS.forEach(id=>{if(id!=='fName'&&my.f[id]!=null)DEF[id]=my.f[id]});$('clearDef').hidden=false}
+  if(!store.get('filters',null)){FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});if(my&&Array.isArray(my.w)&&ws==null)WSEL=new Set(my.w.filter(w=>WARDS.includes(w)))}
   const st=store.get('filters',null);if(st)FIDS.forEach(id=>{if(st[id]==null)return;const e=$(id);if(e.type==='checkbox')e.checked=st[id];else e.value=st[id]});
   $('upd').textContent=`最終更新 ${d.updated}（本日${d.run_idx}回目）`;
   if(window.innerWidth<900){$('filters').classList.add('closed');$('ftoggle').textContent='絞り込み ▼'}
