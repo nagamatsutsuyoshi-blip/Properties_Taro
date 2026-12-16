@@ -65,6 +65,9 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 header{position:relative;z-index:1000;background:var(--bg)}
 @media(max-width:700px),(max-height:500px) and (pointer:coarse){.ftitle{width:100%;font-size:12px}.filters{gap:6px;max-height:calc(100dvh - 110px)}.fgroup{gap:6px}.filters label{font-size:12.5px;padding:3px 8px;min-height:38px;gap:4px}.filters select,.filters input[type=number],.filters input[type=search]{font-size:14px;padding:3px 6px;min-height:32px}.filters input[type=number]{width:4em}.filters button{font-size:13px;min-height:36px;padding:4px 12px}h1{font-size:17px}.upd{font-size:11.5px}.panel label{min-height:34px}}
+#lassoHint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:700;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;max-width:90%;text-align:center}
+#map.drawing{cursor:crosshair;touch-action:none}
+button.on{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -84,12 +87,12 @@ header{position:relative;z-index:1000;background:var(--bg)}
 </header>
 <main>
 <div id="side">
-<div class="count"><span id="count"></span><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fBounds"> 地図の表示範囲だけ</label><label style="margin-left:auto">並び <select id="sort"><option value="new">新着順</option><option value="rent">家賃が安い順</option><option value="nb">日本橋に近い順</option><option value="sk">首都高に近い順</option><option value="area">広い順</option><option value="age">築浅順</option></select></label></div>
+<div class="count"><span id="count"></span><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fBounds"> 地図の表示範囲だけ</label><button type="button" id="lasso">囲んで選ぶ</button><button type="button" id="lassoClear" hidden>囲みを解除</button><label style="margin-left:auto">並び <select id="sort"><option value="new">新着順</option><option value="rent">家賃が安い順</option><option value="nb">日本橋に近い順</option><option value="sk">首都高に近い順</option><option value="area">広い順</option><option value="age">築浅順</option></select></label></div>
 <div class="selbar"><span>一覧を出力</span><button type="button" id="listCopy">コピー</button><button type="button" id="listCsv" class="primary">CSV保存</button></div>
 <div class="selbar"><span>気になる物件 <b id="selN">0</b>件</span><button type="button" id="selAll">表示中を全選択</button><button type="button" id="selNone">全解除</button><button type="button" id="copy" disabled>コピー</button><button type="button" id="csv" disabled class="primary">CSV保存</button></div>
 <div id="list"></div>
 </div>
-<div id="mapwrap"><div id="map"></div><div class="legend" id="legend"></div><div id="loading">物件データを読み込み中…</div></div>
+<div id="mapwrap"><div id="map"></div><div id="lassoHint" hidden>地図の上を指でなぞって、物件を探したい範囲を囲んでください</div><div class="legend" id="legend"></div><div id="loading">物件データを読み込み中…</div></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
@@ -149,11 +152,28 @@ function render(){
   $('count').textContent=F.q?`検索結果 ${VIS.length}件（掲載終了を含む全件から）`:`表示 ${VIS.length}件 / 全${ALL.length}件`;
   SHOWN=100; refreshList(); saveSel();
 }
+function inPoly(lat,lon,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if(((a[0]>lat)!==(b[0]>lat))&&(lon<(b[1]-a[1])*(lat-a[0])/(b[0]-a[0])+a[1]))c=!c}return c}
 function refreshList(){
-  if($('fBounds').checked){const b=map.getBounds();LIST=VIS.filter(r=>r.lat!=null&&b.contains([r.lat,r.lon]))}else LIST=VIS;
-  const F=read();$('count').textContent=F.q?`検索結果 ${VIS.length}件（掲載終了を含む全件から）`:($('fBounds').checked?`地図の範囲内 ${LIST.length}件（条件に合う${VIS.length}件中）`:`表示 ${VIS.length}件 / 全${ALL.length}件`);
+  LIST=VIS;
+  if($('fBounds').checked){const b=map.getBounds();LIST=LIST.filter(r=>r.lat!=null&&b.contains([r.lat,r.lon]))}
+  if(POLY)LIST=LIST.filter(r=>r.lat!=null&&inPoly(r.lat,r.lon,POLY));
+  const F=read(),lim=[POLY?'囲んだ範囲':'',$('fBounds').checked?'地図の範囲':''].filter(Boolean).join('・');
+  $('count').textContent=F.q?`検索結果 ${VIS.length}件（掲載終了を含む全件から）`:(lim?`${lim}内 ${LIST.length}件（条件に合う${VIS.length}件中）`:`表示 ${VIS.length}件 / 全${ALL.length}件`);
   drawList();
 }
+// 囲んで選ぶ（指やマウスでなぞった範囲）
+let POLY=null,polyLayer=null,drawing=false,pts=[],live=null;
+const mapEl=document.getElementById('map');
+function stopDraw(){drawing=false;mapEl.classList.remove('drawing');map.dragging.enable();map.touchZoom.enable();map.doubleClickZoom.enable();$('lassoHint').hidden=true;$('lasso').classList.remove('on');$('lasso').textContent='囲んで選ぶ'}
+$('lasso').addEventListener('click',()=>{if(drawing){stopDraw();return}drawing=true;pts=[];mapEl.classList.add('drawing');map.dragging.disable();map.touchZoom.disable();map.doubleClickZoom.disable();$('lassoHint').hidden=false;$('lasso').classList.add('on');$('lasso').textContent='やめる'});
+mapEl.addEventListener('pointerdown',e=>{if(!drawing)return;e.preventDefault();mapEl.setPointerCapture(e.pointerId);pts=[map.mouseEventToLatLng(e)];if(live)map.removeLayer(live);live=L.polyline(pts,{color:'#101418',weight:3,dashArray:'6 6'}).addTo(map)});
+mapEl.addEventListener('pointermove',e=>{if(!drawing||!pts.length||!live)return;e.preventDefault();pts.push(map.mouseEventToLatLng(e));live.setLatLngs(pts)});
+mapEl.addEventListener('pointerup',e=>{if(!drawing||!pts.length)return;if(live){map.removeLayer(live);live=null}
+  if(pts.length<3){pts=[];return}
+  POLY=pts.map(p=>[p.lat,p.lng]);if(polyLayer)map.removeLayer(polyLayer);
+  polyLayer=L.polygon(POLY,{color:'#101418',weight:2,fillColor:'#ffd84a',fillOpacity:.15,interactive:false}).addTo(map);
+  pts=[];stopDraw();$('lassoClear').hidden=false;SHOWN=100;refreshList()});
+$('lassoClear').addEventListener('click',()=>{POLY=null;if(polyLayer){map.removeLayer(polyLayer);polyLayer=null}$('lassoClear').hidden=true;SHOWN=100;refreshList()});
 map.on('moveend',()=>{if($('fBounds').checked){SHOWN=100;refreshList()}});
 function drawList(){
   const part=LIST.slice(0,SHOWN);
