@@ -12,6 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#5a6672,#9aa6b2);--line:light-dark(#e3e7eb,#27313b);--chip:light-dark(#f2f4f6,#1b232b);--slab:#ffd84a;--sel:light-dark(#fff7d6,#2b2612);--a1:#1f6f5c;--a2:#e0a800;--a3:#c2410c;--na:#8a96a3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope","Noto Sans JP",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 header{border-bottom:1px solid var(--line);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -63,7 +64,7 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height
 @media(max-width:899px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) minmax(0,1fr)}#mapwrap{order:-1}#side{border-right:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 header{position:relative;z-index:1000;background:var(--bg)}
-@media(max-width:600px){.ftitle{width:100%;font-size:12px}.filters{gap:6px;max-height:calc(100dvh - 110px)}.fgroup{gap:6px}.filters label{font-size:12.5px;padding:3px 8px;min-height:38px;gap:4px}.filters select,.filters input[type=number],.filters input[type=search]{font-size:14px;padding:3px 6px;min-height:32px}.filters input[type=number]{width:4em}.filters button{font-size:13px;min-height:36px;padding:4px 12px}h1{font-size:17px}.upd{font-size:11.5px}.panel label{min-height:34px}}
+@media(max-width:700px),(max-height:500px) and (pointer:coarse){.ftitle{width:100%;font-size:12px}.filters{gap:6px;max-height:calc(100dvh - 110px)}.fgroup{gap:6px}.filters label{font-size:12.5px;padding:3px 8px;min-height:38px;gap:4px}.filters select,.filters input[type=number],.filters input[type=search]{font-size:14px;padding:3px 6px;min-height:32px}.filters input[type=number]{width:4em}.filters button{font-size:13px;min-height:36px;padding:4px 12px}h1{font-size:17px}.upd{font-size:11.5px}.panel label{min-height:34px}}
 </style>
 </head>
 <body>
