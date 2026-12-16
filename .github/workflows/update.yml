@@ -1,0 +1,42 @@
+name: 物件リスト更新
+
+on:
+  schedule:
+    # 日本時間 11:30 / 15:00 / 19:00（GitHub の時刻は UTC。混雑時は数十分遅れることがあります）
+    - cron: '30 2 * * *'
+    - cron: '0 6 * * *'
+    - cron: '0 10 * * *'
+  workflow_dispatch:      # 「Run workflow」ボタンで手動実行
+    inputs:
+      full:
+        description: '全件取得する（通常はオフ）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: 更新
+        run: python update.py ${{ inputs.full && '--full' || '' }}
+      - name: 結果を保存
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "物件リスト更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          git push

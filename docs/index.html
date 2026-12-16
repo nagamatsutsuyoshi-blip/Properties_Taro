@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本橋30分圏 物件マップ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#5a6672,#9aa6b2);--line:light-dark(#e3e7eb,#27313b);--chip:light-dark(#f2f4f6,#1b232b);--slab:#ffd84a;--sel:light-dark(#fff7d6,#2b2612);--a1:#1f6f5c;--a2:#e0a800;--a3:#c2410c;--na:#8a96a3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope","Noto Sans JP",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{border-bottom:1px solid var(--line);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;line-height:1.15;margin:0;font-weight:700}
+.upd{color:var(--mute);font-size:13px}
+#ftoggle{margin-left:auto}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.filters.closed{display:none}
+.filters label{display:flex;gap:6px;align-items:center;background:var(--chip);padding:4px 10px;border-radius:12px;font-size:14px;min-height:44px}
+select,input[type=number],input[type=search]{font:inherit;font-size:16px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:36px}
+input[type=number]{width:4.6em}
+input[type=checkbox]{width:20px;height:20px}
+.panel{display:none;flex-basis:100%;flex-wrap:wrap;gap:6px;padding:6px 0;border-top:1px dashed var(--line)}
+.panel.open{display:flex}
+.panel label{min-height:40px}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height:0}
+#side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.count{padding:8px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.count select{min-height:32px;font-size:14px}
+.selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}
+#list{overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
+.card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.card.sel{background:var(--sel)}
+.card .chk{margin-top:4px}
+.card .t{font-weight:700;line-height:1.3}
+.card .p{font:700 18px/1.3 "Manrope",sans-serif}
+.card .m{font-size:13px;color:var(--mute);line-height:1.55}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:var(--chip);margin:2px 4px 0 0;color:var(--ink)}
+.tag.new{background:var(--slab);color:#101418;font-weight:700}
+.tag.teiki{background:#fde7d7;color:#7a3410}
+.tag.end{background:#e5e7eb;color:#374151}
+.more{display:block;margin:12px auto 24px}
+#mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0}
+.legend{position:absolute;right:10px;bottom:22px;z-index:500;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:8px 10px;border-radius:10px;font-size:12px;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);z-index:600;background:var(--bg)}
+.leaflet-popup-content{font:13px/1.55 "Manrope","Noto Sans JP",sans-serif;min-width:230px}
+.leaflet-popup-content b.pp{font-size:16px}
+@media(max-width:899px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) minmax(0,1fr)}#mapwrap{order:-1}#side{border-right:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<h1>日本橋30分圏 物件マップ</h1>
+<span class="upd" id="upd">読み込み中…</span>
+<button id="ftoggle" type="button">絞り込み ▲</button>
+</div>
+<div class="filters" id="filters">
+<label>物件名 <input id="fName" type="search" placeholder="名前で検索（他の条件は無視）" style="width:12em"></label>
+<label>間取り <select id="fMadori"><option value="">すべて</option><option value="1LDK">1LDK</option><option value="2D">2K・2DK</option><option value="2LDK" selected>2LDK</option><option value="2LDK+">2LDK以上</option><option value="3LDK">3LDK</option><option value="4+">4部屋以上</option></select></label>
+<label>家賃 <input id="fRent" type="number" min="5" max="30" step="0.5" value="30">万円以下</label>
+<label>広さ <input id="fArea" type="number" min="0" max="200" step="5" value="0">㎡以上</label>
+<label>階数 <select id="fFloor"><option value="0">すべて</option><option value="2" selected>2階以上</option><option value="3">3階以上</option><option value="5">5階以上</option><option value="10">10階以上</option></select></label>
+<label>駅徒歩 <input id="fWalk" type="number" min="1" max="10" step="1" value="10">分以内</label>
+<label>日本橋まで <select id="fNb"><option value="30">30分以内</option><option value="25">25分以内</option><option value="20">20分以内</option><option value="15">15分以内</option><option value="10">10分以内</option></select></label>
+<label>首都高入口まで <select id="fSk"><option value="3" selected>3km以内</option><option value="2.5">2.5km以内</option><option value="2">2km以内</option><option value="1.5">1.5km以内</option><option value="1">1km以内</option><option value="99">指定なし</option></select></label>
+<label>築年数 <select id="fAge"><option value="99">すべて</option><option value="5">5年以内</option><option value="10">10年以内</option><option value="15">15年以内</option></select></label>
+<label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label>
+<label>借家 <select id="fTeiki"><option value="futsu" selected>普通借家のみ</option><option value="teiki">定期借家のみ</option><option value="">すべて</option></select></label>
+<label>掲載 <select id="fStatus"><option value="live" selected>掲載中</option><option value="pending">直近で見つからない</option><option value="ended">掲載終了</option><option value="all">すべて</option></select></label>
+<label><input type="checkbox" id="fPet"> ペット相談可</label>
+<label>LDK <input id="fLdk" type="number" min="0" max="40" step="0.5" placeholder="--">帖以上</label>
+<label>ピン色 <select id="fColor"><option value="age">築年数</option><option value="rent">家賃</option></select></label>
+<button type="button" id="wardBtn">区 ▼</button>
+<button type="button" id="reset">条件を初期値に戻す</button>
+<div class="panel" id="wardPanel"><button type="button" id="wAll">全選択</button><button type="button" id="wNone">全解除</button><span id="wardList" style="display:contents"></span></div>
+</div>
+</header>
+<main>
+<div id="side">
+<div class="count"><span id="count"></span><label style="margin-left:auto">並び <select id="sort"><option value="new">新着順</option><option value="rent">家賃が安い順</option><option value="nb">日本橋に近い順</option><option value="sk">首都高に近い順</option><option value="area">広い順</option><option value="age">築浅順</option></select></label></div>
+<div class="selbar"><span>気になる物件 <b id="selN">0</b>件</span><button type="button" id="selAll">表示中を全選択</button><button type="button" id="selNone">全解除</button><button type="button" id="copy" disabled>コピー</button><button type="button" id="csv" disabled class="primary">CSV保存</button></div>
+<div id="list"></div>
+</div>
+<div id="mapwrap"><div id="map"></div><div class="legend" id="legend"></div><div id="loading">物件データを読み込み中…</div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const man=v=>(v/10000).toFixed(1).replace(/\.0$/,'')+'万円';
+const norm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let D=null,ALL=[],RECENT=[],TODAY='',WARDS=[],WSEL=null,SEL=new Set(store.get('sel',[])),SHOWN=100,VIS=[];
+const FIDS=['fName','fMadori','fRent','fArea','fFloor','fWalk','fNb','fSk','fAge','fNew','fTeiki','fStatus','fPet','fLdk','fColor','sort'];
+const DEF={};FIDS.forEach(id=>{const e=$(id);DEF[id]=e.type==='checkbox'?e.checked:e.value});
+
+const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([35.685,139.775],12);
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>'}).addTo(map);
+const cluster=L.markerClusterGroup({disableClusteringAtZoom:15,maxClusterRadius:45,showCoverageOnHover:false});map.addLayer(cluster);
+L.marker([35.684,139.7745],{icon:L.divIcon({className:'',html:'<div style="background:#101418;color:#fff;font:700 12px Manrope,sans-serif;padding:3px 7px;border-radius:4px">日本橋</div>',iconSize:null,iconAnchor:[24,10]}),interactive:false}).addTo(map);
+const markers={};
+
+function days(d){if(!d)return 9999;const a=new Date(TODAY+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((a-b)/864e5)}
+function rank(m){m=String(m||'').toUpperCase().replace('S','');const x=m.match(/^(\d+)(LDK|DK|K|R)?/);if(!x)return -1;return +x[1]*10+({R:0,K:0,DK:1,LDK:2}[x[2]||'R'])}
+function col(r){if($('fColor').value==='rent'){const t=r.total;return t<=200000?'#1f6f5c':(t<=250000?'#e0a800':'#c2410c')}const a=r.age_num;if(a==null)return '#8a96a3';return a<=5?'#1f6f5c':(a<=10?'#e0a800':'#c2410c')}
+function legend(){$('legend').innerHTML=($('fColor').value==='rent'?'<b>家賃（管理費込）</b><br><i style="background:#1f6f5c"></i>〜20万円 <i style="background:#e0a800"></i>20〜25万円 <i style="background:#c2410c"></i>25〜30万円':'<b>築年数</b><br><i style="background:#1f6f5c"></i>〜5年 <i style="background:#e0a800"></i>6〜10年 <i style="background:#c2410c"></i>11〜15年')+'<br>枠が黄色＝今回追加'}
+
+function read(){const v=id=>$(id).value;return{q:norm(v('fName')),md:v('fMadori'),rent:+v('fRent')*10000||1e9,area:+v('fArea')||0,fl:+v('fFloor'),walk:+v('fWalk')||99,nb:+v('fNb'),sk:+v('fSk'),age:+v('fAge'),nw:v('fNew'),teiki:v('fTeiki'),st:v('fStatus'),pet:$('fPet').checked,ldk:+v('fLdk')||0}}
+function match(r,F,skipWard){
+  if(F.q)return norm(r.name).includes(F.q)||norm(r.addr).includes(F.q);
+  const k=rank(r.madori);
+  if(F.md==='1LDK'&&k!==12)return false; if(F.md==='2D'&&!(k===20||k===21))return false; if(F.md==='2LDK'&&k!==22)return false;
+  if(F.md==='2LDK+'&&k<22)return false; if(F.md==='3LDK'&&k!==32)return false; if(F.md==='4+'&&k<40)return false;
+  if(r.total>F.rent||r.area<F.area||r.walk>F.walk||(r.nb_min??99)>F.nb)return false;
+  if(F.sk<99&&!(r.shutoko_km!=null&&r.shutoko_km<=F.sk))return false;
+  if(F.fl>0&&!((r.floor_num??0)>=F.fl))return false;
+  if(F.age<99&&!(r.age_num!=null&&r.age_num<=F.age))return false;
+  if(F.nw){if(F.nw.startsWith('run')){if(!RECENT.slice(0,+F.nw.slice(3)).includes(r.added_run))return false}else if(days(r.added)>+F.nw.slice(1))return false}
+  const tk=/定期/.test(r.contract||'');
+  if(F.teiki==='futsu'&&tk)return false; if(F.teiki==='teiki'&&!tk)return false;
+  if(F.pet&&r.pet!=='ペット相談可')return false; if(F.ldk&&!(r.ldk!=null&&r.ldk>=F.ldk))return false;
+  const ended=r.status==='掲載終了',pend=!!r.miss_date&&!ended;
+  if(F.st==='live'&&ended)return false; if(F.st==='pending'&&!pend)return false; if(F.st==='ended'&&!ended)return false;
+  if(!skipWard&&!WSEL.has(r.ward))return false;
+  return true}
+function info(r){const tk=/定期/.test(r.contract||'');return `${r.madori} ${r.area}㎡ ・ ${esc(r.floor_txt)} ・ ${r.age_num==null?'築年不明':(r.age_num===0?'新築':'築'+r.age_num+'年')}<br>${esc(r.station)}駅 徒歩${r.walk}分 ・ 日本橋${r.nb_min}分 ・ 首都高${r.shutoko_km==null?'—':r.shutoko_km+'km'}${r.shutoko_name?'（'+esc(r.shutoko_name)+'）':''}<br>${r.added_run===RECENT[0]?'<span class="tag new">今回追加</span>':''}${r.contract?`<span class="tag${tk?' teiki':''}">${esc(r.contract)}</span>`:'<span class="tag">借家条件 取得待ち</span>'}${r.pet==='ペット相談可'?'<span class="tag">ペット相談可</span>':''}${r.ldk?`<span class="tag">LDK${r.ldk}帖</span>`:''}${r.reform?`<span class="tag">${esc(r.reform)}</span>`:''}${r.status==='掲載終了'?`<span class="tag end">掲載終了 ${esc(r.ended)}</span>`:''}<span class="tag">追加 ${esc(r.added)}</span>`}
+function popup(r){return `<b class="pp">${man(r.total)}</b> <span style="color:#667">（賃料${man(r.rent)}＋管理費${(r.adm||0).toLocaleString()}円）</span><br><b>${esc(r.name)}</b><br>${esc(r.addr)}<br>${info(r)}<br>敷金 ${esc(r.shiki)} ・ 礼金 ${esc(r.rei)}${r.rooms_raw?'<br>間取り詳細 '+esc(r.rooms_raw):''}${r.note?'<br>備考 '+esc(r.note):''}<br><a href="${esc(r.url)}" target="_blank" rel="noopener">SUUMOで見る</a><br><label><input type="checkbox" data-sel="${r.no}" ${SEL.has(r.no)?'checked':''}> 気になる物件に追加</label>`}
+const SORTS={new:(a,b)=>b.no-a.no,rent:(a,b)=>a.total-b.total,nb:(a,b)=>(a.nb_min-b.nb_min)||(a.walk-b.walk),sk:(a,b)=>(a.shutoko_km??99)-(b.shutoko_km??99),area:(a,b)=>b.area-a.area,age:(a,b)=>(a.age_num??99)-(b.age_num??99)};
+function render(){
+  const F=read(); legend();
+  const cnt={};ALL.forEach(r=>{if(match(r,F,true))cnt[r.ward]=(cnt[r.ward]||0)+1});
+  $('wardList').innerHTML=WARDS.map(w=>`<label><input type="checkbox" data-ward="${esc(w)}" ${WSEL.has(w)?'checked':''}> ${esc(w)}（${cnt[w]||0}）</label>`).join('');
+  $('wardBtn').textContent=`区${WSEL.size<WARDS.length?'（'+WSEL.size+'/'+WARDS.length+'）':''} ${$('wardPanel').classList.contains('open')?'▲':'▼'}`;
+  VIS=ALL.filter(r=>match(r,F,false)).sort(SORTS[$('sort').value]);
+  cluster.clearLayers();
+  const ms=[];VIS.forEach(r=>{if(r.lat==null)return;const m=L.circleMarker([r.lat,r.lon],{radius:7,color:r.added_run===RECENT[0]?'#ffd84a':'#fff',weight:r.added_run===RECENT[0]?3:1.5,fillColor:col(r),fillOpacity:.95});m.bindPopup(()=>popup(r));m.on('click',()=>hi(r.no));markers[r.no]=m;ms.push(m)});
+  cluster.addLayers(ms);
+  $('count').textContent=F.q?`検索結果 ${VIS.length}件（掲載終了を含む全件から）`:`表示 ${VIS.length}件 / 全${ALL.length}件`;
+  SHOWN=100; drawList(); saveSel();
+}
+function drawList(){
+  const part=VIS.slice(0,SHOWN);
+  $('list').innerHTML=part.map(r=>`<div class="card${SEL.has(r.no)?' sel':''}" data-no="${r.no}"><input type="checkbox" class="chk" data-sel="${r.no}" ${SEL.has(r.no)?'checked':''} aria-label="気になる物件に追加"><div><div class="p" style="border-left:5px solid ${col(r)};padding-left:6px">${man(r.total)}</div><div class="t">${esc(r.name)}</div><div class="m">${info(r)}</div></div></div>`).join('')+(VIS.length>SHOWN?`<button class="more" type="button" id="more">さらに表示（残り${VIS.length-SHOWN}件）</button>`:'');
+}
+function hi(no){document.querySelectorAll('.card.act').forEach(e=>e.classList.remove('act'));const c=document.querySelector(`.card[data-no="${no}"]`);if(c)c.scrollIntoView({block:'nearest'})}
+function saveSel(){store.set('sel',[...SEL]);$('selN').textContent=SEL.size;$('copy').disabled=$('csv').disabled=SEL.size===0}
+function toggleSel(no,on){if(on)SEL.add(no);else SEL.delete(no);document.querySelectorAll(`[data-sel="${no}"]`).forEach(e=>e.checked=on);const c=document.querySelector(`.card[data-no="${no}"]`);if(c)c.classList.toggle('sel',on);saveSel()}
+function selRows(){return ALL.filter(r=>SEL.has(r.no)).sort((a,b)=>a.no-b.no)}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.sel){toggleSel(+t.dataset.sel,t.checked);return}if(t.dataset.ward){if(t.checked)WSEL.add(t.dataset.ward);else WSEL.delete(t.dataset.ward);store.set('wsel',[...WSEL]);render()}});
+$('list').addEventListener('click',e=>{if(e.target.id==='more'){SHOWN+=100;drawList();return}if(e.target.dataset.sel)return;const c=e.target.closest('.card');if(!c)return;const r=ALL.find(x=>x.no===+c.dataset.no);if(r&&r.lat!=null){cluster.zoomToShowLayer(markers[r.no],()=>markers[r.no].openPopup())}});
+FIDS.forEach(id=>$(id).addEventListener(id==='fName'?'input':'change',()=>{const st={};FIDS.forEach(i=>{const e=$(i);st[i]=e.type==='checkbox'?e.checked:e.value});store.set('filters',st);render()}));
+$('ftoggle').addEventListener('click',()=>{const f=$('filters');f.classList.toggle('closed');$('ftoggle').textContent=f.classList.contains('closed')?'絞り込み ▼':'絞り込み ▲';setTimeout(()=>map.invalidateSize(),50)});
+$('wardBtn').addEventListener('click',()=>{$('wardPanel').classList.toggle('open');render();setTimeout(()=>map.invalidateSize(),50)});
+$('wAll').addEventListener('click',()=>{WSEL=new Set(WARDS);store.set('wsel',[...WSEL]);render()});
+$('wNone').addEventListener('click',()=>{WSEL=new Set();store.set('wsel',[]);render()});
+$('reset').addEventListener('click',()=>{FIDS.forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=DEF[id];else e.value=DEF[id]});store.set('filters',null);WSEL=new Set(WARDS);store.set('wsel',null);render()});
+$('selAll').addEventListener('click',()=>{VIS.forEach(r=>SEL.add(r.no));render()});
+$('selNone').addEventListener('click',()=>{SEL.clear();render()});
+$('copy').addEventListener('click',async()=>{const t=selRows().map(r=>`${r.name}｜${man(r.total)}｜${r.madori} ${r.area}㎡ ${r.floor_txt}｜${r.station}駅 徒歩${r.walk}分｜日本橋${r.nb_min}分｜首都高${r.shutoko_km??'—'}km｜${r.url}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='コピー',1500)}catch(e){$('copy').textContent='コピーできませんでした'}});
+$('csv').addEventListener('click',()=>{const H=['No','物件名','所在地','家賃(管理費込)','間取り','専有面積','階/階建','築年数','最寄駅','徒歩(分)','日本橋まで(分)','首都高入口まで(km)','最寄り首都高入口','借家条件','敷金','礼金','ペット','LDK帖','掲載状態','追加日','URL'];
+  const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[H.join(',')].concat(selRows().map(r=>[r.no,r.name,r.addr,r.total,r.madori,r.area,r.floor_txt,r.age_num,r.station,r.walk,r.nb_min,r.shutoko_km,r.shutoko_name,r.contract,r.shiki,r.rei,r.pet,r.ldk,r.status,r.added,r.url].map(c).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download=`気になる物件_${TODAY.replace(/-/g,'')}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+map.on('popupopen',e=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d;ALL=d.listings;RECENT=d.recent_runs||[];TODAY=d.today;
+  const order=['千代田区','中央区','港区','新宿区','文京区','台東区','墨田区','江東区','品川区','目黒区','大田区','世田谷区','渋谷区','中野区','杉並区','豊島区','北区','荒川区','板橋区','練馬区','足立区','葛飾区','江戸川区'];
+  WARDS=order.filter(w=>ALL.some(r=>r.ward===w));const ws=store.get('wsel',null);WSEL=new Set(Array.isArray(ws)?ws.filter(w=>WARDS.includes(w)):WARDS);
+  const st=store.get('filters',null);if(st)FIDS.forEach(id=>{if(st[id]==null)return;const e=$(id);if(e.type==='checkbox')e.checked=st[id];else e.value=st[id]});
+  $('upd').textContent=`最終更新 ${d.updated}（本日${d.run_idx}回目）`;
+  if(window.innerWidth<900){$('filters').classList.add('closed');$('ftoggle').textContent='絞り込み ▼'}
+  $('loading').remove();render();setTimeout(()=>map.invalidateSize(),100);
+}).catch(e=>{$('loading').textContent='物件データを読み込めませんでした。時間をおいて再読み込みしてください。'});
+}
+</script>
+</body>
+</html>
