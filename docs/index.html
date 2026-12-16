@@ -74,6 +74,7 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height
 <label>階数 <select id="fFloor"><option value="0">すべて</option><option value="2" selected>2階以上</option><option value="3">3階以上</option><option value="5">5階以上</option><option value="10">10階以上</option></select></label>
 <label>駅徒歩 <input id="fWalk" type="number" min="1" max="10" step="1" value="10">分以内</label>
 <label>日本橋まで <select id="fNb"><option value="30">30分以内</option><option value="25">25分以内</option><option value="20">20分以内</option><option value="15">15分以内</option><option value="10">10分以内</option></select></label>
+<label>日本橋まで乗換 <select id="fTr"><option value="9">すべて</option><option value="0">乗換なし</option><option value="1">1回以内</option><option value="2">2回以内</option></select></label>
 <label>首都高入口まで <select id="fSk"><option value="3" selected>3km以内</option><option value="2.5">2.5km以内</option><option value="2">2km以内</option><option value="1.5">1.5km以内</option><option value="1">1km以内</option><option value="99">指定なし</option></select></label>
 <label>築年数 <select id="fAge"><option value="99">すべて</option><option value="5">5年以内</option><option value="10">10年以内</option><option value="15">15年以内</option></select></label>
 <label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label>
@@ -106,7 +107,7 @@ const man=v=>(v/10000).toFixed(1).replace(/\.0$/,'')+'万円';
 const norm=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let D=null,ALL=[],RECENT=[],TODAY='',WARDS=[],WSEL=null,SEL=new Set(store.get('sel',[])),SHOWN=100,VIS=[],LIST=[];
-const FIDS=['fName','fMadori','fRentMin','fRent','fArea','fFloor','fWalk','fNb','fSk','fAge','fNew','fTeiki','fStatus','fPet','fLdk','fColor','sort'];
+const FIDS=['fName','fMadori','fRentMin','fRent','fTr','fArea','fFloor','fWalk','fNb','fSk','fAge','fNew','fTeiki','fStatus','fPet','fLdk','fColor','sort'];
 const DEF={};FIDS.forEach(id=>{const e=$(id);DEF[id]=e.type==='checkbox'?e.checked:e.value});
 
 const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([35.685,139.775],12);
@@ -120,12 +121,13 @@ function rank(m){m=String(m||'').toUpperCase().replace('S','');const x=m.match(/
 function col(r){if($('fColor').value==='rent'){const t=r.total;return t<=200000?'#1f6f5c':(t<=250000?'#e0a800':'#c2410c')}const a=r.age_num;if(a==null)return '#8a96a3';return a<=5?'#1f6f5c':(a<=10?'#e0a800':'#c2410c')}
 function legend(){$('legend').innerHTML=($('fColor').value==='rent'?'<b>家賃（管理費込）</b><br><i style="background:#1f6f5c"></i>〜20万円 <i style="background:#e0a800"></i>20〜25万円 <i style="background:#c2410c"></i>25〜30万円':'<b>築年数</b><br><i style="background:#1f6f5c"></i>〜5年 <i style="background:#e0a800"></i>6〜10年 <i style="background:#c2410c"></i>11〜15年')+'<br>枠が黄色＝今回追加'}
 
-function read(){const v=id=>$(id).value;return{q:norm(v('fName')),md:v('fMadori'),rent:+v('fRent')*10000||1e9,rentMin:+v('fRentMin')*10000||0,area:+v('fArea')||0,fl:+v('fFloor'),walk:+v('fWalk')||99,nb:+v('fNb'),sk:+v('fSk'),age:+v('fAge'),nw:v('fNew'),teiki:v('fTeiki'),st:v('fStatus'),pet:$('fPet').checked,ldk:+v('fLdk')||0}}
+function read(){const v=id=>$(id).value;return{q:norm(v('fName')),md:v('fMadori'),rent:+v('fRent')*10000||1e9,rentMin:+v('fRentMin')*10000||0,area:+v('fArea')||0,fl:+v('fFloor'),walk:+v('fWalk')||99,nb:+v('fNb'),tr:+v('fTr'),sk:+v('fSk'),age:+v('fAge'),nw:v('fNew'),teiki:v('fTeiki'),st:v('fStatus'),pet:$('fPet').checked,ldk:+v('fLdk')||0}}
 function match(r,F,skipWard){
   if(F.q)return norm(r.name).includes(F.q)||norm(r.addr).includes(F.q);
   const k=rank(r.madori);
   if(F.md==='1LDK'&&k!==12)return false; if(F.md==='2D'&&!(k===20||k===21))return false; if(F.md==='2LDK'&&k!==22)return false;
   if(F.md==='2LDK+'&&k<22)return false; if(F.md==='3LDK'&&k!==32)return false; if(F.md==='4+'&&k<40)return false;
+  if(F.tr<9&&!(r.nb_transfer!=null&&r.nb_transfer<=F.tr))return false;
   if(r.total>F.rent||r.total<F.rentMin||r.area<F.area||r.walk>F.walk||(r.nb_min??99)>F.nb)return false;
   if(F.sk<99&&!(r.shutoko_km!=null&&r.shutoko_km<=F.sk))return false;
   if(F.fl>0&&!((r.floor_num??0)>=F.fl))return false;
@@ -138,7 +140,7 @@ function match(r,F,skipWard){
   if(F.st==='live'&&ended)return false; if(F.st==='pending'&&!pend)return false; if(F.st==='ended'&&!ended)return false;
   if(!skipWard&&!WSEL.has(r.ward))return false;
   return true}
-function info(r){const tk=/定期/.test(r.contract||'');return `${r.madori} ${r.area}㎡ ・ ${esc(r.floor_txt)} ・ ${r.age_num==null?'築年不明':(r.age_num===0?'新築':'築'+r.age_num+'年')}<br>${esc(r.station)}駅 徒歩${r.walk}分 ・ 日本橋${r.nb_min}分 ・ 首都高${r.shutoko_km==null?'—':r.shutoko_km+'km'}${r.shutoko_name?'（'+esc(r.shutoko_name)+'）':''}<br>${r.added_run===RECENT[0]?'<span class="tag new">今回追加</span>':''}${r.contract?`<span class="tag${tk?' teiki':''}">${esc(r.contract)}</span>`:'<span class="tag">借家条件 取得待ち</span>'}${r.pet==='ペット相談可'?'<span class="tag">ペット相談可</span>':''}${r.ldk?`<span class="tag">LDK${r.ldk}帖</span>`:''}${r.reform?`<span class="tag">${esc(r.reform)}</span>`:''}${r.status==='掲載終了'?`<span class="tag end">掲載終了 ${esc(r.ended)}</span>`:''}<span class="tag">追加 ${esc(r.added)}</span>`}
+function info(r){const tk=/定期/.test(r.contract||'');return `${r.madori} ${r.area}㎡ ・ ${esc(r.floor_txt)} ・ ${r.age_num==null?'築年不明':(r.age_num===0?'新築':'築'+r.age_num+'年')}<br>${esc(r.station)}駅 徒歩${r.walk}分 ・ 日本橋${r.nb_min}分${r.nb_transfer!=null?'（乗換'+r.nb_transfer+'回）':''} ・ 首都高${r.shutoko_km==null?'—':r.shutoko_km+'km'}${r.shutoko_name?'（'+esc(r.shutoko_name)+'）':''}<br>${r.added_run===RECENT[0]?'<span class="tag new">今回追加</span>':''}${r.contract?`<span class="tag${tk?' teiki':''}">${esc(r.contract)}</span>`:'<span class="tag">借家条件 取得待ち</span>'}${r.pet==='ペット相談可'?'<span class="tag">ペット相談可</span>':''}${r.ldk?`<span class="tag">LDK${r.ldk}帖</span>`:''}${r.reform?`<span class="tag">${esc(r.reform)}</span>`:''}${r.status==='掲載終了'?`<span class="tag end">掲載終了 ${esc(r.ended)}</span>`:''}<span class="tag">追加 ${esc(r.added)}</span>`}
 function popup(r){return `<b class="pp">${man(r.total)}</b> <span style="color:#667">（賃料${man(r.rent)}＋管理費${(r.adm||0).toLocaleString()}円）</span><br><b>${esc(r.name)}</b><br>${esc(r.addr)}<br>${info(r)}<br>敷金 ${esc(r.shiki)} ・ 礼金 ${esc(r.rei)}${r.rooms_raw?'<br>間取り詳細 '+esc(r.rooms_raw):''}${r.note?'<br>備考 '+esc(r.note):''}<br><a href="${esc(r.url)}" target="_blank" rel="noopener">SUUMOで見る</a><br><label><input type="checkbox" data-sel="${r.no}" ${SEL.has(r.no)?'checked':''}> 気になる物件に追加</label>`}
 const SORTS={new:(a,b)=>b.no-a.no,rent:(a,b)=>a.total-b.total,nb:(a,b)=>(a.nb_min-b.nb_min)||(a.walk-b.walk),sk:(a,b)=>(a.shutoko_km??99)-(b.shutoko_km??99),area:(a,b)=>b.area-a.area,age:(a,b)=>(a.age_num??99)-(b.age_num??99)};
 function render(){
@@ -178,18 +180,18 @@ $('reset').addEventListener('click',()=>{FIDS.forEach(id=>{const e=$(id);if(e.ty
 $('selAll').addEventListener('click',()=>{LIST.forEach(r=>SEL.add(r.no));render()});
 $('fBounds').addEventListener('change',()=>{SHOWN=100;refreshList()});
 $('selNone').addEventListener('click',()=>{SEL.clear();render()});
-const lineOf=r=>`${r.name}｜${man(r.total)}｜${r.madori} ${r.area}㎡ ${r.floor_txt}｜${r.station}駅 徒歩${r.walk}分｜日本橋${r.nb_min}分｜首都高${r.shutoko_km??'—'}km（${r.shutoko_name||''}）｜${r.url}`;
+const lineOf=r=>`${r.name}｜${man(r.total)}｜${r.madori} ${r.area}㎡ ${r.floor_txt}｜${r.station}駅 徒歩${r.walk}分｜日本橋${r.nb_min}分・乗換${r.nb_transfer??'—'}回｜首都高${r.shutoko_km??'—'}km（${r.shutoko_name||''}）｜${r.url}`;
 async function copyRows(rows,btn,label){try{await navigator.clipboard.writeText(rows.map(lineOf).join('\n'));btn.textContent=`${rows.length}件コピーしました`}catch(e){btn.textContent='コピーできませんでした'}setTimeout(()=>btn.textContent=label,1800)}
-function csvRows(rows,fname){const H=['No','物件名','所在地','家賃(管理費込)','間取り','専有面積','階/階建','築年数','最寄駅','徒歩(分)','日本橋まで(分)','首都高入口まで(km)','最寄り首都高入口','借家条件','敷金','礼金','ペット','LDK帖','掲載状態','追加日','URL'];
+function csvRows(rows,fname){const H=['No','物件名','所在地','家賃(管理費込)','間取り','専有面積','階/階建','築年数','最寄駅','徒歩(分)','日本橋まで(分)','日本橋まで乗換(回)','首都高入口まで(km)','最寄り首都高入口','借家条件','敷金','礼金','ペット','LDK帖','掲載状態','追加日','URL'];
   const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const L=[H.join(',')].concat(rows.map(r=>[r.no,r.name,r.addr,r.total,r.madori,r.area,r.floor_txt,r.age_num,r.station,r.walk,r.nb_min,r.shutoko_km,r.shutoko_name,r.contract,r.shiki,r.rei,r.pet,r.ldk,r.status,r.added,r.url].map(c).join(',')));
+  const L=[H.join(',')].concat(rows.map(r=>[r.no,r.name,r.addr,r.total,r.madori,r.area,r.floor_txt,r.age_num,r.station,r.walk,r.nb_min,r.nb_transfer,r.shutoko_km,r.shutoko_name,r.contract,r.shiki,r.rei,r.pet,r.ldk,r.status,r.added,r.url].map(c).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('listCopy').addEventListener('click',()=>copyRows(LIST,$('listCopy'),'コピー'));
 $('listCsv').addEventListener('click',()=>csvRows(LIST,`物件一覧_${TODAY.replace(/-/g,'')}.csv`));
 $('copy').addEventListener('click',async()=>{const t=selRows().map(r=>`${r.name}｜${man(r.total)}｜${r.madori} ${r.area}㎡ ${r.floor_txt}｜${r.station}駅 徒歩${r.walk}分｜日本橋${r.nb_min}分｜首都高${r.shutoko_km??'—'}km｜${r.url}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='コピー',1500)}catch(e){$('copy').textContent='コピーできませんでした'}});
-$('csv').addEventListener('click',()=>{const H=['No','物件名','所在地','家賃(管理費込)','間取り','専有面積','階/階建','築年数','最寄駅','徒歩(分)','日本橋まで(分)','首都高入口まで(km)','最寄り首都高入口','借家条件','敷金','礼金','ペット','LDK帖','掲載状態','追加日','URL'];
+$('csv').addEventListener('click',()=>{const H=['No','物件名','所在地','家賃(管理費込)','間取り','専有面積','階/階建','築年数','最寄駅','徒歩(分)','日本橋まで(分)','日本橋まで乗換(回)','首都高入口まで(km)','最寄り首都高入口','借家条件','敷金','礼金','ペット','LDK帖','掲載状態','追加日','URL'];
   const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const L=[H.join(',')].concat(selRows().map(r=>[r.no,r.name,r.addr,r.total,r.madori,r.area,r.floor_txt,r.age_num,r.station,r.walk,r.nb_min,r.shutoko_km,r.shutoko_name,r.contract,r.shiki,r.rei,r.pet,r.ldk,r.status,r.added,r.url].map(c).join(',')));
+  const L=[H.join(',')].concat(selRows().map(r=>[r.no,r.name,r.addr,r.total,r.madori,r.area,r.floor_txt,r.age_num,r.station,r.walk,r.nb_min,r.nb_transfer,r.shutoko_km,r.shutoko_name,r.contract,r.shiki,r.rei,r.pet,r.ldk,r.status,r.added,r.url].map(c).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download=`気になる物件_${TODAY.replace(/-/g,'')}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 map.on('popupopen',e=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{

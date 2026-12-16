@@ -289,7 +289,7 @@ def main():
         others = [f"{t['station']}駅 {t['walk']}分" for t in r['traffic'] if t['station'] != st['station'] and t['walk'] <= 15]
         m = dict(no=nxt, name=r['name'], addr=r['addr'], ward=ward_of(r['addr']), rent=r['rent'], adm=r['adm'], total=r['rent'] + r['adm'],
                  madori=r['madori'], area=r['area'], floor=r['floor'], floor_num=floor_num(r['floor']), floor_txt=f"{r['floor']}/{r['bfloors']}",
-                 age=r['age'], age_num=age_num(r['age']), station=st['station'], line=st['line'], walk=st['walk'], nb_min=c['nb_min'],
+                 age=r['age'], age_num=age_num(r['age']), station=st['station'], line=st['line'], walk=st['walk'], nb_min=c['nb_min'], nb_transfer=c.get('nb_transfer'),
                  others=' / '.join(others), shiki=r['shiki'], rei=r['rei'], url=r['url'], added=TODAY, added_run=run_id,
                  last_seen=TODAY, status='掲載中', ended='', miss_date='', note='', detail='pending',
                  contract='', pet='', reg='', rooms_raw='', ldk=None, room_max=None, room_min=None, reform='')
@@ -331,13 +331,16 @@ def main():
     log(f'更新完了: 追加 {len(new)}件 / 掲載確認 {len(seen)}件 / 掲載終了 {ended}件 / 合計 {len(master)}件')
 
 def write_outputs(master, state):
+    tr = {norm(s['station']): s.get('nb_transfer') for s in STATIONS}
+    for m in master.values():
+        if m.get('nb_transfer') is None: m['nb_transfer'] = tr.get(norm(m.get('station')))
     rows = sorted(master.values(), key=lambda m: m['no'])
     pub = {'updated': state['last_run'], 'run_idx': state['last_idx'], 'recent_runs': state['history'][:6], 'today': TODAY,
            'conditions': {k: v for k, v in CFG.items() if not k.startswith('_')}, 'listings': rows}
     json.dump(pub, open(P('docs', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     import csv
     cols = [('no', 'No'), ('status', '掲載状態'), ('added', '追加日'), ('name', '物件名'), ('addr', '所在地'), ('total', '家賃(管理費込)'), ('rent', '賃料'), ('adm', '管理費'),
-            ('madori', '間取り'), ('area', '専有面積'), ('floor_txt', '階/階建'), ('age_num', '築年数'), ('station', '最寄駅'), ('walk', '徒歩(分)'), ('nb_min', '日本橋まで(分)'),
+            ('madori', '間取り'), ('area', '専有面積'), ('floor_txt', '階/階建'), ('age_num', '築年数'), ('station', '最寄駅'), ('walk', '徒歩(分)'), ('nb_min', '日本橋まで(分)'), ('nb_transfer', '日本橋まで乗換(回)'),
             ('shutoko_km', '首都高入口まで(km・道路換算)'), ('shutoko_name', '最寄り首都高入口'), ('contract', '借家条件'), ('shiki', '敷金'), ('rei', '礼金'), ('pet', 'ペット'),
             ('rooms_raw', '間取り詳細'), ('ldk', 'LDK帖'), ('reform', 'リフォーム'), ('ended', '掲載終了日'), ('url', 'URL'), ('note', '備考')]
     with open(P('docs', 'listings.csv'), 'w', encoding='utf-8-sig', newline='') as f:
