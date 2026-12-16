@@ -45,7 +45,7 @@
   "lon": 139.773351,
   "ward": "中央区",
   "shutoko_km": 0.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "茅場町",
@@ -57,7 +57,7 @@
   "lon": 139.779581,
   "ward": "中央区",
   "shutoko_km": 0.32,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "箱崎入口"
  },
  {
   "station": "宝町",
@@ -69,7 +69,7 @@
   "lon": 139.771885,
   "ward": "中央区",
   "shutoko_km": 0.24,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "京橋入口"
  },
  {
   "station": "人形町",
@@ -81,7 +81,7 @@
   "lon": 139.78234,
   "ward": "中央区",
   "shutoko_km": 0.5,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "銀座",
@@ -117,7 +117,7 @@
   "lon": 139.758748,
   "ward": "千代田区",
   "shutoko_km": 0.09,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一ツ橋入口"
  },
  {
   "station": "神田",
@@ -129,7 +129,7 @@
   "lon": 139.7709,
   "ward": "千代田区",
   "shutoko_km": 0.35,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "東日本橋",
@@ -141,7 +141,7 @@
   "lon": 139.784885,
   "ward": "中央区",
   "shutoko_km": 0.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "新橋",
@@ -165,7 +165,7 @@
   "lon": 139.785497,
   "ward": "台東区",
   "shutoko_km": 1.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "末広町",
@@ -189,7 +189,7 @@
   "lon": 139.795034,
   "ward": "江東区",
   "shutoko_km": 0.57,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "福住入口"
  },
  {
   "station": "九段下",
@@ -225,7 +225,7 @@
   "lon": 139.778453,
   "ward": "中央区",
   "shutoko_km": 0.37,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "虎ノ門",
@@ -261,7 +261,7 @@
   "lon": 139.755037,
   "ward": "港区",
   "shutoko_km": 0.61,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝公園入口"
  },
  {
   "station": "淡路町",
@@ -296,8 +296,8 @@
   "lat": 35.669416,
   "lon": 139.806545,
   "ward": "江東区",
-  "shutoko_km": 0.28,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.29,
+  "shutoko_name": "木場入口"
  },
  {
   "station": "蔵前",
@@ -309,7 +309,7 @@
   "lon": 139.791675,
   "ward": "台東区",
   "shutoko_km": 0.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "駒形入口"
  },
  {
   "station": "日比谷",
@@ -369,7 +369,7 @@
   "lon": 139.782794,
   "ward": "中央区",
   "shutoko_km": 0.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "上野",
@@ -405,7 +405,7 @@
   "lon": 139.757956,
   "ward": "千代田区",
   "shutoko_km": 0.53,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一ツ橋入口"
  },
  {
   "station": "二重橋前",
@@ -429,7 +429,7 @@
   "lon": 139.767033,
   "ward": "中央区",
   "shutoko_km": 0.51,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "京橋入口"
  },
  {
   "station": "秋葉原",
@@ -441,7 +441,7 @@
   "lon": 139.774276,
   "ward": "千代田区",
   "shutoko_km": 0.71,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "浅草",
@@ -453,7 +453,7 @@
   "lon": 139.796292,
   "ward": "台東区",
   "shutoko_km": 0.55,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "駒形入口"
  },
  {
   "station": "霞ケ関",
@@ -488,8 +488,8 @@
   "lat": 35.682524,
   "lon": 139.78564,
   "ward": "中央区",
-  "shutoko_km": 0.3,
-  "shutoko_name": "箱崎ロータリー"
+  "shutoko_km": 0.15,
+  "shutoko_name": "箱崎入口"
  },
  {
   "station": "三田",
@@ -501,7 +501,7 @@
   "lon": 139.748219,
   "ward": "港区",
   "shutoko_km": 0.67,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝公園入口"
  },
  {
   "station": "清澄白河",
@@ -513,7 +513,7 @@
   "lon": 139.798764,
   "ward": "江東区",
   "shutoko_km": 0.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "福住入口"
  },
  {
   "station": "仲御徒町",
@@ -537,7 +537,7 @@
   "lon": 139.817476,
   "ward": "江東区",
   "shutoko_km": 1.04,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "木場入口"
  },
  {
   "station": "赤坂見附",
@@ -561,7 +561,7 @@
   "lon": 139.76259,
   "ward": "千代田区",
   "shutoko_km": 0.93,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "京橋入口"
  },
  {
   "station": "小川町",
@@ -584,8 +584,8 @@
   "lat": 35.70393,
   "lon": 139.734135,
   "ward": "新宿区",
-  "shutoko_km": 0.89,
-  "shutoko_name": "飯田橋入口"
+  "shutoko_km": 0.72,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "御徒町",
@@ -609,7 +609,7 @@
   "lon": 139.788142,
   "ward": "中央区",
   "shutoko_km": 0.66,
-  "shutoko_name": "箱崎ロータリー"
+  "shutoko_name": "浜町入口"
  },
  {
   "station": "稲荷町",
@@ -645,7 +645,7 @@
   "lon": 139.804349,
   "ward": "墨田区",
   "shutoko_km": 0.66,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "駒形入口"
  },
  {
   "station": "国会議事堂前",
@@ -681,7 +681,7 @@
   "lon": 139.784522,
   "ward": "中央区",
   "shutoko_km": 1.1,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "晴海入口"
  },
  {
   "station": "水道橋",
@@ -717,7 +717,7 @@
   "lon": 139.797044,
   "ward": "江東区",
   "shutoko_km": 0.95,
-  "shutoko_name": "箱崎ロータリー"
+  "shutoko_name": "浜町入口"
  },
  {
   "station": "田原町",
@@ -729,7 +729,7 @@
   "lon": 139.790755,
   "ward": "台東区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "駒形入口"
  },
  {
   "station": "押上",
@@ -741,7 +741,7 @@
   "lon": 139.812766,
   "ward": "墨田区",
   "shutoko_km": 0.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "向島入口"
  },
  {
   "station": "青山一丁目",
@@ -777,7 +777,7 @@
   "lon": 139.741583,
   "ward": "千代田区",
   "shutoko_km": 1.07,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代官町入口"
  },
  {
   "station": "虎ノ門ヒルズ",
@@ -813,7 +813,7 @@
   "lon": 139.77342,
   "ward": "中央区",
   "shutoko_km": 0.31,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "京橋入口"
  },
  {
   "station": "汐留",
@@ -837,7 +837,7 @@
   "lon": 139.757058,
   "ward": "港区",
   "shutoko_km": 0.68,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝公園入口"
  },
  {
   "station": "後楽園",
@@ -861,7 +861,7 @@
   "lon": 139.740004,
   "ward": "港区",
   "shutoko_km": 1.15,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "早稲田",
@@ -872,8 +872,8 @@
   "lat": 35.708805,
   "lon": 139.720181,
   "ward": "新宿区",
-  "shutoko_km": 1.29,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.11,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "南砂町",
@@ -885,7 +885,7 @@
   "lon": 139.831864,
   "ward": "江東区",
   "shutoko_km": 2.27,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "清新町入口"
  },
  {
   "station": "六本木一丁目",
@@ -921,7 +921,7 @@
   "lon": 139.775318,
   "ward": "千代田区",
   "shutoko_km": 0.39,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "田町",
@@ -933,7 +933,7 @@
   "lon": 139.747687,
   "ward": "港区",
   "shutoko_km": 0.79,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "御成門",
@@ -945,7 +945,7 @@
   "lon": 139.751359,
   "ward": "港区",
   "shutoko_km": 0.83,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝公園入口"
  },
  {
   "station": "両国",
@@ -957,7 +957,7 @@
   "lon": 139.795198,
   "ward": "墨田区",
   "shutoko_km": 0.89,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "駒形入口"
  },
  {
   "station": "勝どき",
@@ -969,7 +969,7 @@
   "lon": 139.777175,
   "ward": "中央区",
   "shutoko_km": 0.69,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "晴海入口"
  },
  {
   "station": "根津",
@@ -1029,7 +1029,7 @@
   "lon": 139.736797,
   "ward": "千代田区",
   "shutoko_km": 1.42,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代官町入口"
  },
  {
   "station": "神谷町",
@@ -1065,7 +1065,7 @@
   "lon": 139.739081,
   "ward": "港区",
   "shutoko_km": 1.59,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "築地市場",
@@ -1100,8 +1100,8 @@
   "lat": 35.688416,
   "lon": 139.806123,
   "ward": "墨田区",
-  "shutoko_km": 0.97,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.98,
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "入谷",
@@ -1113,7 +1113,7 @@
   "lon": 139.784582,
   "ward": "台東区",
   "shutoko_km": 0.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "赤坂",
@@ -1161,7 +1161,7 @@
   "lon": 139.749892,
   "ward": "港区",
   "shutoko_km": 0.09,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝公園入口"
  },
  {
   "station": "茗荷谷",
@@ -1172,8 +1172,8 @@
   "lat": 35.71719,
   "lon": 139.73694,
   "ward": "文京区",
-  "shutoko_km": 1.08,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.88,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "住吉",
@@ -1185,7 +1185,7 @@
   "lon": 139.815685,
   "ward": "江東区",
   "shutoko_km": 0.45,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "六本木",
@@ -1221,7 +1221,7 @@
   "lon": 139.704179,
   "ward": "新宿区",
   "shutoko_km": 1.78,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "豊洲",
@@ -1245,7 +1245,7 @@
   "lon": 139.763281,
   "ward": "文京区",
   "shutoko_km": 1.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "鶯谷",
@@ -1257,7 +1257,7 @@
   "lon": 139.777917,
   "ward": "台東区",
   "shutoko_km": 0.58,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "表参道",
@@ -1317,7 +1317,7 @@
   "lon": 139.740664,
   "ward": "港区",
   "shutoko_km": 1.11,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "白山",
@@ -1341,7 +1341,7 @@
   "lon": 139.8145,
   "ward": "墨田区",
   "shutoko_km": 0.39,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "日暮里",
@@ -1353,7 +1353,7 @@
   "lon": 139.771092,
   "ward": "荒川区",
   "shutoko_km": 1.52,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "三ノ輪",
@@ -1365,7 +1365,7 @@
   "lon": 139.7913,
   "ward": "台東区",
   "shutoko_km": 1.3,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "西葛西",
@@ -1377,7 +1377,7 @@
   "lon": 139.859317,
   "ward": "江戸川区",
   "shutoko_km": 0.32,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "清新町入口"
  },
  {
   "station": "麹町",
@@ -1401,7 +1401,7 @@
   "lon": 139.699785,
   "ward": "新宿区",
   "shutoko_km": 0.82,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "白金高輪",
@@ -1425,7 +1425,7 @@
   "lon": 139.810739,
   "ward": "江東区",
   "shutoko_km": 0.18,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "辰巳ジャンクション付近の入口"
  },
  {
   "station": "新大塚",
@@ -1437,7 +1437,7 @@
   "lon": 139.729923,
   "ward": "文京区",
   "shutoko_km": 0.8,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "西日暮里",
@@ -1449,7 +1449,7 @@
   "lon": 139.767331,
   "ward": "荒川区",
   "shutoko_km": 2.09,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "渋谷",
@@ -1497,7 +1497,7 @@
   "lon": 139.705045,
   "ward": "新宿区",
   "shutoko_km": 1.23,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代々木PA入口"
  },
  {
   "station": "江戸川橋",
@@ -1508,8 +1508,8 @@
   "lat": 35.709516,
   "lon": 139.733564,
   "ward": "文京区",
-  "shutoko_km": 1.05,
-  "shutoko_name": "飯田橋入口"
+  "shutoko_km": 0.14,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "新木場",
@@ -1521,7 +1521,7 @@
   "lon": 139.827125,
   "ward": "江東区",
   "shutoko_km": 0.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新木場入口"
  },
  {
   "station": "千石",
@@ -1533,7 +1533,7 @@
   "lon": 139.744995,
   "ward": "文京区",
   "shutoko_km": 1.99,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "牛込神楽坂",
@@ -1557,7 +1557,7 @@
   "lon": 139.685913,
   "ward": "新宿区",
   "shutoko_km": 2.12,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "西大島",
@@ -1569,7 +1569,7 @@
   "lon": 139.826635,
   "ward": "江東区",
   "shutoko_km": 1.1,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "亀戸",
@@ -1581,7 +1581,7 @@
   "lon": 139.82692,
   "ward": "江東区",
   "shutoko_km": 1.16,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "南千住",
@@ -1593,7 +1593,7 @@
   "lon": 139.798878,
   "ward": "荒川区",
   "shutoko_km": 1.48,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "葛西",
@@ -1605,7 +1605,7 @@
   "lon": 139.872692,
   "ward": "江戸川区",
   "shutoko_km": 1.49,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "清新町入口"
  },
  {
   "station": "信濃町",
@@ -1652,8 +1652,8 @@
   "lat": 35.614502,
   "lon": 139.716364,
   "ward": "品川区",
-  "shutoko_km": 1.22,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 0.29,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "巣鴨",
@@ -1664,8 +1664,8 @@
   "lat": 35.7336,
   "lon": 139.738823,
   "ward": "豊島区",
-  "shutoko_km": 1.68,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.77,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "田端",
@@ -1677,7 +1677,7 @@
   "lon": 139.761707,
   "ward": "北区",
   "shutoko_km": 2.63,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "曳舟",
@@ -1688,8 +1688,8 @@
   "lat": 35.718306,
   "lon": 139.81675,
   "ward": "墨田区",
-  "shutoko_km": 0.59,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.58,
+  "shutoko_name": "向島入口"
  },
  {
   "station": "明治神宮前",
@@ -1713,7 +1713,7 @@
   "lon": 139.701839,
   "ward": "渋谷区",
   "shutoko_km": 0.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代々木PA入口"
  },
  {
   "station": "大崎",
@@ -1724,8 +1724,8 @@
   "lat": 35.61939,
   "lon": 139.728487,
   "ward": "品川区",
-  "shutoko_km": 1.19,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.03,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "千駄ケ谷",
@@ -1748,8 +1748,8 @@
   "lat": 35.729955,
   "lon": 139.710508,
   "ward": "豊島区",
-  "shutoko_km": 0.94,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.87,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "広尾",
@@ -1760,7 +1760,7 @@
   "lat": 35.652063,
   "lon": 139.722203,
   "ward": "渋谷区",
-  "shutoko_km": 0.68,
+  "shutoko_km": 0.69,
   "shutoko_name": "天現寺入口"
  },
  {
@@ -1773,7 +1773,7 @@
   "lon": 139.734536,
   "ward": "品川区",
   "shutoko_km": 1.23,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森入口"
  },
  {
   "station": "大島",
@@ -1784,8 +1784,8 @@
   "lat": 35.689769,
   "lon": 139.835076,
   "ward": "江東区",
-  "shutoko_km": 1.83,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.82,
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "町屋",
@@ -1797,7 +1797,7 @@
   "lon": 139.780769,
   "ward": "荒川区",
   "shutoko_km": 2.11,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "護国寺",
@@ -1809,7 +1809,7 @@
   "lon": 139.727463,
   "ward": "文京区",
   "shutoko_km": 0.2,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "本駒込",
@@ -1832,8 +1832,8 @@
   "lat": 35.60559,
   "lon": 139.713268,
   "ward": "品川区",
-  "shutoko_km": 2.24,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.32,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "牛込柳町",
@@ -1844,8 +1844,8 @@
   "lat": 35.699456,
   "lon": 139.725574,
   "ward": "新宿区",
-  "shutoko_km": 1.77,
-  "shutoko_name": "飯田橋入口"
+  "shutoko_km": 1.34,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "西巣鴨",
@@ -1857,7 +1857,7 @@
   "lon": 139.728697,
   "ward": "豊島区",
   "shutoko_km": 0.69,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "平井",
@@ -1869,7 +1869,7 @@
   "lon": 139.8425,
   "ward": "江戸川区",
   "shutoko_km": 1.15,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平井大橋入口"
  },
  {
   "station": "新小岩",
@@ -1881,7 +1881,7 @@
   "lon": 139.857976,
   "ward": "葛飾区",
   "shutoko_km": 0.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平井大橋入口"
  },
  {
   "station": "とうきょうスカイツリー",
@@ -1893,7 +1893,7 @@
   "lon": 139.811014,
   "ward": "墨田区",
   "shutoko_km": 0.86,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "向島入口"
  },
  {
   "station": "目黒",
@@ -1917,7 +1917,7 @@
   "lon": 139.665537,
   "ward": "中野区",
   "shutoko_km": 2.15,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "目白",
@@ -1929,7 +1929,7 @@
   "lon": 139.706465,
   "ward": "豊島区",
   "shutoko_km": 1.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "若松河田",
@@ -1940,8 +1940,8 @@
   "lat": 35.699285,
   "lon": 139.718408,
   "ward": "新宿区",
-  "shutoko_km": 2.15,
-  "shutoko_name": "外苑入口"
+  "shutoko_km": 1.75,
+  "shutoko_name": "早稲田出入口（位置は本線上の分岐点）"
  },
  {
   "station": "北千住",
@@ -1953,7 +1953,7 @@
   "lon": 139.80494,
   "ward": "足立区",
   "shutoko_km": 1.36,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "千住新橋入口"
  },
  {
   "station": "上中里",
@@ -1965,7 +1965,7 @@
   "lon": 139.746389,
   "ward": "北区",
   "shutoko_km": 0.98,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "代々木公園",
@@ -1977,7 +1977,7 @@
   "lon": 139.690123,
   "ward": "渋谷区",
   "shutoko_km": 0.75,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "初台南入口"
  },
  {
   "station": "池尻大橋",
@@ -2013,7 +2013,7 @@
   "lon": 139.692814,
   "ward": "新宿区",
   "shutoko_km": 0.38,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "新大久保",
@@ -2025,7 +2025,7 @@
   "lon": 139.700242,
   "ward": "新宿区",
   "shutoko_km": 1.74,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "初台",
@@ -2049,7 +2049,7 @@
   "lon": 139.700025,
   "ward": "新宿区",
   "shutoko_km": 1.18,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "駒込",
@@ -2061,7 +2061,7 @@
   "lon": 139.747001,
   "ward": "豊島区",
   "shutoko_km": 2.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "赤羽",
@@ -2073,7 +2073,7 @@
   "lon": 139.720713,
   "ward": "北区",
   "shutoko_km": 2.32,
-  "shutoko_name": "鹿浜橋"
+  "shutoko_name": "鹿浜橋入口"
  },
  {
   "station": "馬込",
@@ -2084,8 +2084,8 @@
   "lat": 35.596779,
   "lon": 139.711927,
   "ward": "大田区",
-  "shutoko_km": 2.39,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 2.3,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "新板橋",
@@ -2097,7 +2097,7 @@
   "lon": 139.719903,
   "ward": "板橋区",
   "shutoko_km": 0.31,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "原宿",
@@ -2109,7 +2109,7 @@
   "lon": 139.702427,
   "ward": "渋谷区",
   "shutoko_km": 1.09,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "初台南入口"
  },
  {
   "station": "西新宿",
@@ -2121,7 +2121,7 @@
   "lon": 139.692767,
   "ward": "新宿区",
   "shutoko_km": 0.8,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "南新宿",
@@ -2133,7 +2133,7 @@
   "lon": 139.698857,
   "ward": "渋谷区",
   "shutoko_km": 0.29,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代々木PA入口"
  },
  {
   "station": "東池袋",
@@ -2144,8 +2144,8 @@
   "lat": 35.725621,
   "lon": 139.719386,
   "ward": "豊島区",
-  "shutoko_km": 0.43,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.36,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "板橋区役所前",
@@ -2157,7 +2157,7 @@
   "lon": 139.71004,
   "ward": "板橋区",
   "shutoko_km": 1.14,
-  "shutoko_name": "中山道"
+  "shutoko_name": "板橋本町入口"
  },
  {
   "station": "東大島",
@@ -2168,8 +2168,8 @@
   "lat": 35.690297,
   "lon": 139.845952,
   "ward": "江東区",
-  "shutoko_km": 1.1,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.09,
+  "shutoko_name": "船堀橋入口"
  },
  {
   "station": "代々木上原",
@@ -2181,7 +2181,7 @@
   "lon": 139.679788,
   "ward": "渋谷区",
   "shutoko_km": 0.99,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "三軒茶屋",
@@ -2217,7 +2217,7 @@
   "lon": 139.705414,
   "ward": "渋谷区",
   "shutoko_km": 0.67,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "代々木PA入口"
  },
  {
   "station": "西新宿五丁目",
@@ -2229,7 +2229,7 @@
   "lon": 139.684518,
   "ward": "新宿区",
   "shutoko_km": 0.32,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "東新宿",
@@ -2241,7 +2241,7 @@
   "lon": 139.70762,
   "ward": "新宿区",
   "shutoko_km": 1.91,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "高円寺",
@@ -2253,7 +2253,7 @@
   "lon": 139.649953,
   "ward": "杉並区",
   "shutoko_km": 3.25,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "武蔵小杉",
@@ -2264,8 +2264,8 @@
   "lat": 35.575495,
   "lon": 139.661335,
   "ward": "23区外",
-  "shutoko_km": 6.56,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 6.28,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "幡ケ谷",
@@ -2277,7 +2277,7 @@
   "lon": 139.676829,
   "ward": "渋谷区",
   "shutoko_km": 0.3,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "笹塚",
@@ -2289,7 +2289,7 @@
   "lon": 139.667232,
   "ward": "渋谷区",
   "shutoko_km": 0.66,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "大塚",
@@ -2300,8 +2300,8 @@
   "lat": 35.731685,
   "lon": 139.728588,
   "ward": "豊島区",
-  "shutoko_km": 0.74,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.83,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "下落合",
@@ -2313,7 +2313,7 @@
   "lon": 139.695438,
   "ward": "新宿区",
   "shutoko_km": 1.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "西馬込",
@@ -2325,7 +2325,7 @@
   "lon": 139.706311,
   "ward": "大田区",
   "shutoko_km": 2.66,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "中野坂上",
@@ -2337,7 +2337,7 @@
   "lon": 139.682335,
   "ward": "中野区",
   "shutoko_km": 0.62,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "大久保",
@@ -2349,7 +2349,7 @@
   "lon": 139.697318,
   "ward": "新宿区",
   "shutoko_km": 1.59,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "参宮橋",
@@ -2361,7 +2361,7 @@
   "lon": 139.693674,
   "ward": "渋谷区",
   "shutoko_km": 0.38,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "初台南入口"
  },
  {
   "station": "不動前",
@@ -2385,7 +2385,7 @@
   "lon": 139.742172,
   "ward": "北区",
   "shutoko_km": 1.02,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "王子",
@@ -2397,7 +2397,7 @@
   "lon": 139.737771,
   "ward": "北区",
   "shutoko_km": 0.48,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "板橋本町",
@@ -2409,7 +2409,7 @@
   "lon": 139.705525,
   "ward": "板橋区",
   "shutoko_km": 0.06,
-  "shutoko_name": "中山道"
+  "shutoko_name": "板橋本町入口"
  },
  {
   "station": "船堀",
@@ -2421,7 +2421,7 @@
   "lon": 139.864297,
   "ward": "江戸川区",
   "shutoko_km": 0.78,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "船堀橋入口"
  },
  {
   "station": "神泉",
@@ -2445,7 +2445,7 @@
   "lon": 139.699176,
   "ward": "新宿区",
   "shutoko_km": 0.95,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新宿入口"
  },
  {
   "station": "武蔵小山",
@@ -2456,8 +2456,8 @@
   "lat": 35.620561,
   "lon": 139.704573,
   "ward": "品川区",
-  "shutoko_km": 1.29,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.01,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "中井",
@@ -2469,7 +2469,7 @@
   "lon": 139.686319,
   "ward": "新宿区",
   "shutoko_km": 1.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "板橋",
@@ -2481,7 +2481,7 @@
   "lon": 139.719428,
   "ward": "板橋区",
   "shutoko_km": 0.43,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "北池袋",
@@ -2493,7 +2493,7 @@
   "lon": 139.71682,
   "ward": "豊島区",
   "shutoko_km": 0.86,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高松入口"
  },
  {
   "station": "阿佐ケ谷",
@@ -2528,8 +2528,8 @@
   "lat": 35.61547,
   "lon": 139.698736,
   "ward": "品川区",
-  "shutoko_km": 2.03,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.56,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "代官山",
@@ -2565,7 +2565,7 @@
   "lon": 139.672498,
   "ward": "世田谷区",
   "shutoko_km": 1.26,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "代々木八幡",
@@ -2577,7 +2577,7 @@
   "lon": 139.68884,
   "ward": "渋谷区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "初台南入口"
  },
  {
   "station": "東中野",
@@ -2589,7 +2589,7 @@
   "lon": 139.68405,
   "ward": "中野区",
   "shutoko_km": 1.69,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "中野新橋",
@@ -2601,7 +2601,7 @@
   "lon": 139.673804,
   "ward": "中野区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "戸越公園",
@@ -2612,8 +2612,8 @@
   "lat": 35.608911,
   "lon": 139.718185,
   "ward": "品川区",
-  "shutoko_km": 1.84,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 0.9,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "東十条",
@@ -2625,7 +2625,7 @@
   "lon": 139.726895,
   "ward": "北区",
   "shutoko_km": 1.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子北入口"
  },
  {
   "station": "本蓮沼",
@@ -2637,7 +2637,7 @@
   "lon": 139.702444,
   "ward": "板橋区",
   "shutoko_km": 0.89,
-  "shutoko_name": "中山道"
+  "shutoko_name": "板橋本町入口"
  },
  {
   "station": "駒場東大前",
@@ -2661,7 +2661,7 @@
   "lon": 139.658753,
   "ward": "世田谷区",
   "shutoko_km": 0.87,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "下板橋",
@@ -2673,7 +2673,7 @@
   "lon": 139.715479,
   "ward": "豊島区",
   "shutoko_km": 0.74,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "荻窪",
@@ -2696,8 +2696,8 @@
   "lat": 35.608781,
   "lon": 139.72625,
   "ward": "品川区",
-  "shutoko_km": 1.95,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.21,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "洗足",
@@ -2708,8 +2708,8 @@
   "lat": 35.610151,
   "lon": 139.694166,
   "ward": "目黒区",
-  "shutoko_km": 2.71,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 2.15,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "旗の台",
@@ -2720,8 +2720,8 @@
   "lat": 35.605037,
   "lon": 139.702986,
   "ward": "品川区",
-  "shutoko_km": 2.62,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.86,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "荏原町",
@@ -2732,8 +2732,8 @@
   "lat": 35.603856,
   "lon": 139.70774,
   "ward": "品川区",
-  "shutoko_km": 2.56,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.7,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "新井薬師前",
@@ -2745,7 +2745,7 @@
   "lon": 139.672568,
   "ward": "中野区",
   "shutoko_km": 2.54,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "下北沢",
@@ -2757,7 +2757,7 @@
   "lon": 139.666941,
   "ward": "世田谷区",
   "shutoko_km": 1.78,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "新中野",
@@ -2769,7 +2769,7 @@
   "lon": 139.668643,
   "ward": "中野区",
   "shutoko_km": 1.35,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "西早稲田",
@@ -2781,7 +2781,7 @@
   "lon": 139.70904,
   "ward": "新宿区",
   "shutoko_km": 1.97,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "東高円寺",
@@ -2793,7 +2793,7 @@
   "lon": 139.65816,
   "ward": "杉並区",
   "shutoko_km": 2.24,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "中野富士見町",
@@ -2805,7 +2805,7 @@
   "lon": 139.667033,
   "ward": "中野区",
   "shutoko_km": 1.34,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "雑司が谷",
@@ -2817,7 +2817,7 @@
   "lon": 139.714778,
   "ward": "豊島区",
   "shutoko_km": 0.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "千川",
@@ -2840,8 +2840,8 @@
   "lat": 35.607416,
   "lon": 139.685701,
   "ward": "目黒区",
-  "shutoko_km": 3.51,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 2.97,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "椎名町",
@@ -2853,7 +2853,7 @@
   "lon": 139.694892,
   "ward": "豊島区",
   "shutoko_km": 0.21,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "世田谷代田",
@@ -2865,7 +2865,7 @@
   "lon": 139.661531,
   "ward": "世田谷区",
   "shutoko_km": 1.67,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "桜新町",
@@ -2876,8 +2876,8 @@
   "lat": 35.631724,
   "lon": 139.645369,
   "ward": "世田谷区",
-  "shutoko_km": 1.75,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.41,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "池ノ上",
@@ -2900,8 +2900,8 @@
   "lat": 35.651279,
   "lon": 139.636679,
   "ward": "世田谷区",
-  "shutoko_km": 2.09,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.95,
+  "shutoko_name": "永福入口"
  },
  {
   "station": "祐天寺",
@@ -2925,7 +2925,7 @@
   "lon": 139.650428,
   "ward": "世田谷区",
   "shutoko_km": 0.16,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "小竹向原",
@@ -2949,7 +2949,7 @@
   "lon": 139.702435,
   "ward": "板橋区",
   "shutoko_km": 0.95,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高松入口"
  },
  {
   "station": "王子神谷",
@@ -2961,7 +2961,7 @@
   "lon": 139.735718,
   "ward": "北区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子北入口"
  },
  {
   "station": "沼袋",
@@ -2973,7 +2973,7 @@
   "lon": 139.664606,
   "ward": "中野区",
   "shutoko_km": 3.04,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "十条",
@@ -2985,7 +2985,7 @@
   "lon": 139.722307,
   "ward": "北区",
   "shutoko_km": 1.37,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "新高円寺",
@@ -2997,7 +2997,7 @@
   "lon": 139.648688,
   "ward": "杉並区",
   "shutoko_km": 3.07,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "鷺ノ宮",
@@ -3009,7 +3009,7 @@
   "lon": 139.639543,
   "ward": "中野区",
   "shutoko_km": 5.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "中野長者橋入口"
  },
  {
   "station": "梅ケ丘",
@@ -3021,7 +3021,7 @@
   "lon": 139.654127,
   "ward": "世田谷区",
   "shutoko_km": 1.55,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "田園調布",
@@ -3032,8 +3032,8 @@
   "lat": 35.59689,
   "lon": 139.667368,
   "ward": "大田区",
-  "shutoko_km": 4.99,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 4.64,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "緑が丘",
@@ -3044,8 +3044,8 @@
   "lat": 35.60656,
   "lon": 139.679015,
   "ward": "目黒区",
-  "shutoko_km": 4.07,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 3.57,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "下高井戸",
@@ -3056,8 +3056,8 @@
   "lat": 35.666134,
   "lon": 139.641595,
   "ward": "世田谷区",
-  "shutoko_km": 0.48,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.25,
+  "shutoko_name": "永福入口"
  },
  {
   "station": "方南町",
@@ -3069,7 +3069,7 @@
   "lon": 139.657689,
   "ward": "杉並区",
   "shutoko_km": 1.65,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "幡ヶ谷入口"
  },
  {
   "station": "南阿佐ケ谷",
@@ -3092,8 +3092,8 @@
   "lat": 35.626647,
   "lon": 139.634154,
   "ward": "世田谷区",
-  "shutoko_km": 0.67,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.27,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "新代田",
@@ -3105,7 +3105,7 @@
   "lon": 139.660616,
   "ward": "世田谷区",
   "shutoko_km": 1.28,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "落合南長崎",
@@ -3117,7 +3117,7 @@
   "lon": 139.683578,
   "ward": "新宿区",
   "shutoko_km": 1.28,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "氷川台",
@@ -3129,7 +3129,7 @@
   "lon": 139.665008,
   "ward": "練馬区",
   "shutoko_km": 3.19,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "奥沢",
@@ -3140,8 +3140,8 @@
   "lat": 35.604026,
   "lon": 139.672738,
   "ward": "世田谷区",
-  "shutoko_km": 4.59,
-  "shutoko_name": "三軒茶屋入口"
+  "shutoko_km": 4.2,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "西荻窪",
@@ -3165,7 +3165,7 @@
   "lon": 139.732526,
   "ward": "北区",
   "shutoko_km": 1.26,
-  "shutoko_name": "鹿浜橋"
+  "shutoko_name": "鹿浜橋入口"
  },
  {
   "station": "豪徳寺",
@@ -3176,8 +3176,8 @@
   "lat": 35.653543,
   "lon": 139.646851,
   "ward": "世田谷区",
-  "shutoko_km": 1.66,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.64,
+  "shutoko_name": "永福入口"
  },
  {
   "station": "自由が丘",
@@ -3188,8 +3188,8 @@
   "lat": 35.607546,
   "lon": 139.669052,
   "ward": "目黒区",
-  "shutoko_km": 4.22,
-  "shutoko_name": "三軒茶屋入口"
+  "shutoko_km": 4.02,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "都立大学",
@@ -3212,8 +3212,8 @@
   "lat": 35.606547,
   "lon": 139.692888,
   "ward": "大田区",
-  "shutoko_km": 3.06,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 2.45,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "桜上水",
@@ -3224,8 +3224,8 @@
   "lat": 35.667563,
   "lon": 139.632011,
   "ward": "世田谷区",
-  "shutoko_km": 1.28,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.01,
+  "shutoko_name": "永福入口"
  },
  {
   "station": "東長崎",
@@ -3237,7 +3237,7 @@
   "lon": 139.682864,
   "ward": "豊島区",
   "shutoko_km": 1.28,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "中板橋",
@@ -3249,7 +3249,7 @@
   "lon": 139.694183,
   "ward": "板橋区",
   "shutoko_km": 1.15,
-  "shutoko_name": "中山道"
+  "shutoko_name": "板橋本町入口"
  },
  {
   "station": "学芸大学",
@@ -3273,7 +3273,7 @@
   "lon": 139.598443,
   "ward": "世田谷区",
   "shutoko_km": 2.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "東松原",
@@ -3285,7 +3285,7 @@
   "lon": 139.655857,
   "ward": "世田谷区",
   "shutoko_km": 0.97,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "永福町",
@@ -3297,7 +3297,7 @@
   "lon": 139.642645,
   "ward": "杉並区",
   "shutoko_km": 0.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "永福入口"
  },
  {
   "station": "平和台",
@@ -3309,7 +3309,7 @@
   "lon": 139.654137,
   "ward": "練馬区",
   "shutoko_km": 3.06,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "ときわ台",
@@ -3321,7 +3321,7 @@
   "lon": 139.688536,
   "ward": "板橋区",
   "shutoko_km": 1.56,
-  "shutoko_name": "中山道"
+  "shutoko_name": "板橋本町入口"
  },
  {
   "station": "吉祥寺",
@@ -3345,7 +3345,7 @@
   "lon": 139.623821,
   "ward": "世田谷区",
   "shutoko_km": 2.25,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "二子玉川",
@@ -3356,8 +3356,8 @@
   "lat": 35.61179,
   "lon": 139.6268,
   "ward": "世田谷区",
-  "shutoko_km": 1.73,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.67,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "上北沢",
@@ -3381,7 +3381,7 @@
   "lon": 139.672789,
   "ward": "練馬区",
   "shutoko_km": 2.42,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "多摩川",
@@ -3392,8 +3392,8 @@
   "lat": 35.589691,
   "lon": 139.668794,
   "ward": "大田区",
-  "shutoko_km": 5.65,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 5.31,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "浜田山",
@@ -3441,7 +3441,7 @@
   "lon": 139.893013,
   "ward": "23区外",
   "shutoko_km": 1.85,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "浦安入口"
  },
  {
   "station": "東向島",
@@ -3453,7 +3453,7 @@
   "lon": 139.819318,
   "ward": "墨田区",
   "shutoko_km": 0.79,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "向島入口"
  },
  {
   "station": "南行徳",
@@ -3465,7 +3465,7 @@
   "lon": 139.902279,
   "ward": "23区外",
   "shutoko_km": 2.29,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "浦安入口"
  },
  {
   "station": "行徳",
@@ -3477,7 +3477,7 @@
   "lon": 139.914506,
   "ward": "23区外",
   "shutoko_km": 1.68,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "千鳥町入口"
  },
  {
   "station": "鐘ケ淵",
@@ -3489,7 +3489,7 @@
   "lon": 139.820523,
   "ward": "墨田区",
   "shutoko_km": 0.54,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "堀切",
@@ -3501,7 +3501,7 @@
   "lon": 139.817699,
   "ward": "足立区",
   "shutoko_km": 0.89,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "牛田",
@@ -3513,7 +3513,7 @@
   "lon": 139.812136,
   "ward": "足立区",
   "shutoko_km": 1.05,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "一之江",
@@ -3525,7 +3525,7 @@
   "lon": 139.88312,
   "ward": "江戸川区",
   "shutoko_km": 1.26,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一之江入口"
  },
  {
   "station": "妙典",
@@ -3537,7 +3537,7 @@
   "lon": 139.924407,
   "ward": "23区外",
   "shutoko_km": 2.02,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "千鳥町入口"
  },
  {
   "station": "瑞江",
@@ -3549,7 +3549,7 @@
   "lon": 139.897639,
   "ward": "江戸川区",
   "shutoko_km": 1.51,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一之江入口"
  },
  {
   "station": "綾瀬",
@@ -3561,7 +3561,7 @@
   "lon": 139.824872,
   "ward": "足立区",
   "shutoko_km": 1.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "小菅入口"
  },
  {
   "station": "篠崎",
@@ -3573,7 +3573,7 @@
   "lon": 139.903838,
   "ward": "江戸川区",
   "shutoko_km": 2.22,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一之江入口"
  },
  {
   "station": "志村坂上",
@@ -3585,7 +3585,7 @@
   "lon": 139.695529,
   "ward": "板橋区",
   "shutoko_km": 1.46,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "志村三丁目",
@@ -3597,7 +3597,7 @@
   "lon": 139.685997,
   "ward": "板橋区",
   "shutoko_km": 0.62,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "野方",
@@ -3609,7 +3609,7 @@
   "lon": 139.653126,
   "ward": "中野区",
   "shutoko_km": 4.03,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "赤羽岩淵",
@@ -3621,7 +3621,7 @@
   "lon": 139.7221,
   "ward": "北区",
   "shutoko_km": 2.27,
-  "shutoko_name": "鹿浜橋"
+  "shutoko_name": "鹿浜橋入口"
  },
  {
   "station": "本八幡",
@@ -3633,7 +3633,7 @@
   "lon": 139.92714,
   "ward": "23区外",
   "shutoko_km": 4.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一之江入口"
  },
  {
   "station": "北綾瀬",
@@ -3645,7 +3645,7 @@
   "lon": 139.83208,
   "ward": "足立区",
   "shutoko_km": 0.56,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "蓮根",
@@ -3657,7 +3657,7 @@
   "lon": 139.679071,
   "ward": "板橋区",
   "shutoko_km": 0.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "上石神井",
@@ -3693,7 +3693,7 @@
   "lon": 139.644665,
   "ward": "中野区",
   "shutoko_km": 4.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "西台",
@@ -3705,7 +3705,7 @@
   "lon": 139.674022,
   "ward": "板橋区",
   "shutoko_km": 1.31,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "新丸子",
@@ -3716,8 +3716,8 @@
   "lat": 35.580665,
   "lon": 139.662052,
   "ward": "23区外",
-  "shutoko_km": 6.09,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 5.8,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "二子新地",
@@ -3729,7 +3729,7 @@
   "lon": 139.622446,
   "ward": "23区外",
   "shutoko_km": 2.27,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "九品仏",
@@ -3740,8 +3740,8 @@
   "lat": 35.605406,
   "lon": 139.661218,
   "ward": "世田谷区",
-  "shutoko_km": 3.96,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 3.58,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "西永福",
@@ -3752,8 +3752,8 @@
   "lat": 35.678698,
   "lon": 139.635535,
   "ward": "杉並区",
-  "shutoko_km": 1.49,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.38,
+  "shutoko_name": "永福入口"
  },
  {
   "station": "上板橋",
@@ -3765,7 +3765,7 @@
   "lon": 139.676543,
   "ward": "板橋区",
   "shutoko_km": 1.42,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "井荻",
@@ -3789,7 +3789,7 @@
   "lon": 139.670417,
   "ward": "練馬区",
   "shutoko_km": 2.43,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "高井戸",
@@ -3813,7 +3813,7 @@
   "lon": 139.609747,
   "ward": "世田谷区",
   "shutoko_km": 2.35,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "桜台",
@@ -3825,7 +3825,7 @@
   "lon": 139.662384,
   "ward": "練馬区",
   "shutoko_km": 3.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "高島平",
@@ -3837,7 +3837,7 @@
   "lon": 139.661255,
   "ward": "板橋区",
   "shutoko_km": 1.25,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "地下鉄成増",
@@ -3849,7 +3849,7 @@
   "lon": 139.631247,
   "ward": "板橋区",
   "shutoko_km": 1.82,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "高津",
@@ -3861,7 +3861,7 @@
   "lon": 139.616964,
   "ward": "23区外",
   "shutoko_km": 2.83,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "溝の口",
@@ -3873,7 +3873,7 @@
   "lon": 139.610511,
   "ward": "23区外",
   "shutoko_km": 3.39,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "尾山台",
@@ -3884,8 +3884,8 @@
   "lat": 35.607036,
   "lon": 139.653751,
   "ward": "世田谷区",
-  "shutoko_km": 3.32,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 2.97,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "地下鉄赤塚",
@@ -3897,7 +3897,7 @@
   "lon": 139.644126,
   "ward": "練馬区",
   "shutoko_km": 1.81,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "和光市",
@@ -3909,7 +3909,7 @@
   "lon": 139.612663,
   "ward": "23区外",
   "shutoko_km": 3.19,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "練馬",
@@ -3921,7 +3921,7 @@
   "lon": 139.654287,
   "ward": "練馬区",
   "shutoko_km": 3.98,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "千歳烏山",
@@ -3957,7 +3957,7 @@
   "lon": 139.637811,
   "ward": "練馬区",
   "shutoko_km": 5.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "石神井公園",
@@ -3969,7 +3969,7 @@
   "lon": 139.606157,
   "ward": "練馬区",
   "shutoko_km": 6.01,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "東武練馬",
@@ -3981,7 +3981,7 @@
   "lon": 139.662577,
   "ward": "板橋区",
   "shutoko_km": 1.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "新高島平",
@@ -3993,7 +3993,7 @@
   "lon": 139.654426,
   "ward": "板橋区",
   "shutoko_km": 0.76,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "成増",
@@ -4005,7 +4005,7 @@
   "lon": 139.632934,
   "ward": "板橋区",
   "shutoko_km": 1.64,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "豊島園",
@@ -4017,7 +4017,7 @@
   "lon": 139.648528,
   "ward": "練馬区",
   "shutoko_km": 4.64,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "上野毛",
@@ -4028,8 +4028,8 @@
   "lat": 35.611986,
   "lon": 139.638886,
   "ward": "世田谷区",
-  "shutoko_km": 2.03,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.75,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "井の頭公園",
@@ -4053,7 +4053,7 @@
   "lon": 139.630004,
   "ward": "練馬区",
   "shutoko_km": 5.79,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "下赤塚",
@@ -4065,7 +4065,7 @@
   "lon": 139.644574,
   "ward": "板橋区",
   "shutoko_km": 1.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "上井草",
@@ -4088,8 +4088,8 @@
   "lat": 35.608362,
   "lon": 139.648023,
   "ward": "世田谷区",
-  "shutoko_km": 2.85,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 2.52,
+  "shutoko_name": "用賀入口"
  },
  {
   "station": "柴崎",
@@ -4113,7 +4113,7 @@
   "lon": 139.640376,
   "ward": "練馬区",
   "shutoko_km": 3.9,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "仙川",
@@ -4173,7 +4173,7 @@
   "lon": 139.616305,
   "ward": "練馬区",
   "shutoko_km": 5.76,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "芦花公園",
@@ -4197,7 +4197,7 @@
   "lon": 139.62938,
   "ward": "練馬区",
   "shutoko_km": 3.47,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "つつじケ丘",
@@ -4233,7 +4233,7 @@
   "lon": 139.645772,
   "ward": "板橋区",
   "shutoko_km": 0.69,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "高島平入口"
  },
  {
   "station": "東雲",
@@ -4245,7 +4245,7 @@
   "lon": 139.80362,
   "ward": "江東区",
   "shutoko_km": 0.52,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "辰巳ジャンクション付近の入口"
  },
  {
   "station": "国際展示場",
@@ -4257,7 +4257,7 @@
   "lon": 139.791752,
   "ward": "江東区",
   "shutoko_km": 0.46,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "有明入口"
  },
  {
   "station": "東京テレポート",
@@ -4269,7 +4269,7 @@
   "lon": 139.778084,
   "ward": "江東区",
   "shutoko_km": 0.42,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "臨海副都心入口"
  },
  {
   "station": "天王洲アイル",
@@ -4280,8 +4280,8 @@
   "lat": 35.621658,
   "lon": 139.750834,
   "ward": "品川区",
-  "shutoko_km": 1.44,
-  "shutoko_name": "東京湾岸道路"
+  "shutoko_km": 1.21,
+  "shutoko_name": "大井入口"
  },
  {
   "station": "品川シーサイド",
@@ -4293,7 +4293,7 @@
   "lon": 139.749866,
   "ward": "品川区",
   "shutoko_km": 0.47,
-  "shutoko_name": "東京湾岸道路"
+  "shutoko_name": "大井南入口"
  },
  {
   "station": "竹芝",
@@ -4316,8 +4316,8 @@
   "lat": 35.64915,
   "lon": 139.759088,
   "ward": "港区",
-  "shutoko_km": 0.97,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.61,
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "芝浦ふ頭",
@@ -4328,8 +4328,8 @@
   "lat": 35.641726,
   "lon": 139.757771,
   "ward": "港区",
-  "shutoko_km": 0.34,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.23,
+  "shutoko_name": "芝浦入口"
  },
  {
   "station": "お台場海浜公園",
@@ -4341,7 +4341,7 @@
   "lon": 139.778805,
   "ward": "港区",
   "shutoko_km": 0.4,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "有明ジャンクション付近の入口"
  },
  {
   "station": "台場",
@@ -4353,7 +4353,7 @@
   "lon": 139.771407,
   "ward": "港区",
   "shutoko_km": 0.25,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "臨海副都心入口"
  },
  {
   "station": "東京国際クルーズターミナル",
@@ -4364,8 +4364,8 @@
   "lat": 35.621401,
   "lon": 139.773081,
   "ward": "江東区",
-  "shutoko_km": 0.43,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.28,
+  "shutoko_name": "臨海副都心入口"
  },
  {
   "station": "テレコムセンター",
@@ -4377,7 +4377,7 @@
   "lon": 139.779443,
   "ward": "江東区",
   "shutoko_km": 0.98,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "臨海副都心入口"
  },
  {
   "station": "青海",
@@ -4389,7 +4389,7 @@
   "lon": 139.781233,
   "ward": "江東区",
   "shutoko_km": 0.65,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "臨海副都心入口"
  },
  {
   "station": "東京ビッグサイト",
@@ -4401,7 +4401,7 @@
   "lon": 139.791371,
   "ward": "江東区",
   "shutoko_km": 0.88,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "有明入口"
  },
  {
   "station": "有明",
@@ -4413,7 +4413,7 @@
   "lon": 139.793326,
   "ward": "江東区",
   "shutoko_km": 0.37,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "有明入口"
  },
  {
   "station": "有明テニスの森",
@@ -4425,7 +4425,7 @@
   "lon": 139.788786,
   "ward": "江東区",
   "shutoko_km": 0.64,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "有明入口"
  },
  {
   "station": "市場前",
@@ -4460,8 +4460,8 @@
   "lat": 35.62207,
   "lon": 139.739273,
   "ward": "品川区",
-  "shutoko_km": 2.0,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 1.9,
+  "shutoko_name": "大井入口"
  },
  {
   "station": "新馬場",
@@ -4472,8 +4472,8 @@
   "lat": 35.616511,
   "lon": 139.741465,
   "ward": "品川区",
-  "shutoko_km": 1.48,
-  "shutoko_name": "東京湾岸道路"
+  "shutoko_km": 1.41,
+  "shutoko_name": "大井入口"
  },
  {
   "station": "青物横丁",
@@ -4485,7 +4485,7 @@
   "lon": 139.743077,
   "ward": "品川区",
   "shutoko_km": 0.98,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森入口"
  },
  {
   "station": "鮫洲",
@@ -4497,7 +4497,7 @@
   "lon": 139.742264,
   "ward": "品川区",
   "shutoko_km": 0.59,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森入口"
  },
  {
   "station": "立会川",
@@ -4509,7 +4509,7 @@
   "lon": 139.73898,
   "ward": "品川区",
   "shutoko_km": 0.58,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森入口"
  },
  {
   "station": "大森海岸",
@@ -4521,7 +4521,7 @@
   "lon": 139.735394,
   "ward": "品川区",
   "shutoko_km": 0.04,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "平和島",
@@ -4533,7 +4533,7 @@
   "lon": 139.734971,
   "ward": "大田区",
   "shutoko_km": 0.97,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "大森町",
@@ -4545,7 +4545,7 @@
   "lon": 139.732068,
   "ward": "大田区",
   "shutoko_km": 1.5,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平和島入口"
  },
  {
   "station": "梅屋敷",
@@ -4557,7 +4557,7 @@
   "lon": 139.728368,
   "ward": "大田区",
   "shutoko_km": 2.11,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平和島入口"
  },
  {
   "station": "京急蒲田",
@@ -4569,7 +4569,7 @@
   "lon": 139.72416,
   "ward": "大田区",
   "shutoko_km": 2.21,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "羽田入口"
  },
  {
   "station": "雑色",
@@ -4581,7 +4581,7 @@
   "lon": 139.71498,
   "ward": "大田区",
   "shutoko_km": 2.46,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "大師入口"
  },
  {
   "station": "六郷土手",
@@ -4593,7 +4593,7 @@
   "lon": 139.707667,
   "ward": "大田区",
   "shutoko_km": 2.75,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "大師入口"
  },
  {
   "station": "糀谷",
@@ -4605,7 +4605,7 @@
   "lon": 139.729467,
   "ward": "大田区",
   "shutoko_km": 1.49,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "羽田入口"
  },
  {
   "station": "大鳥居",
@@ -4617,7 +4617,7 @@
   "lon": 139.739687,
   "ward": "大田区",
   "shutoko_km": 0.54,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "羽田入口"
  },
  {
   "station": "穴守稲荷",
@@ -4629,7 +4629,7 @@
   "lon": 139.746757,
   "ward": "大田区",
   "shutoko_km": 0.2,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "羽田入口"
  },
  {
   "station": "大井競馬場前",
@@ -4641,7 +4641,7 @@
   "lon": 139.747057,
   "ward": "品川区",
   "shutoko_km": 0.59,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森入口"
  },
  {
   "station": "流通センター",
@@ -4653,7 +4653,7 @@
   "lon": 139.749126,
   "ward": "大田区",
   "shutoko_km": 0.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平和島入口"
  },
  {
   "station": "青井",
@@ -4665,7 +4665,7 @@
   "lon": 139.82031,
   "ward": "足立区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "六町",
@@ -4677,7 +4677,7 @@
   "lon": 139.821868,
   "ward": "足立区",
   "shutoko_km": 0.83,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "京成上野",
@@ -4701,7 +4701,7 @@
   "lon": 139.773946,
   "ward": "荒川区",
   "shutoko_km": 2.15,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "千住大橋",
@@ -4713,7 +4713,7 @@
   "lon": 139.79682,
   "ward": "足立区",
   "shutoko_km": 1.81,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "京成関屋",
@@ -4725,7 +4725,7 @@
   "lon": 139.811776,
   "ward": "足立区",
   "shutoko_km": 0.99,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "堤通入口"
  },
  {
   "station": "堀切菖蒲園",
@@ -4737,7 +4737,7 @@
   "lon": 139.827483,
   "ward": "葛飾区",
   "shutoko_km": 0.32,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "小菅入口"
  },
  {
   "station": "お花茶屋",
@@ -4749,7 +4749,7 @@
   "lon": 139.840145,
   "ward": "葛飾区",
   "shutoko_km": 1.32,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "小菅入口"
  },
  {
   "station": "青砥",
@@ -4761,7 +4761,7 @@
   "lon": 139.856054,
   "ward": "葛飾区",
   "shutoko_km": 2.55,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "京成高砂",
@@ -4773,7 +4773,7 @@
   "lon": 139.867122,
   "ward": "葛飾区",
   "shutoko_km": 3.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "京成小岩",
@@ -4785,7 +4785,7 @@
   "lon": 139.883352,
   "ward": "江戸川区",
   "shutoko_km": 4.3,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平井大橋入口"
  },
  {
   "station": "江戸川",
@@ -4797,7 +4797,7 @@
   "lon": 139.895878,
   "ward": "江戸川区",
   "shutoko_km": 4.67,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "一之江入口"
  },
  {
   "station": "京成曳舟",
@@ -4809,7 +4809,7 @@
   "lon": 139.81975,
   "ward": "墨田区",
   "shutoko_km": 0.83,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "向島入口"
  },
  {
   "station": "八広",
@@ -4821,7 +4821,7 @@
   "lon": 139.828234,
   "ward": "墨田区",
   "shutoko_km": 0.81,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "四ツ木",
@@ -4833,7 +4833,7 @@
   "lon": 139.834856,
   "ward": "葛飾区",
   "shutoko_km": 0.37,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "京成立石",
@@ -4845,7 +4845,7 @@
   "lon": 139.848505,
   "ward": "葛飾区",
   "shutoko_km": 1.59,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "柴又",
@@ -4857,7 +4857,7 @@
   "lon": 139.875181,
   "ward": "葛飾区",
   "shutoko_km": 4.5,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "小菅入口"
  },
  {
   "station": "京成金町",
@@ -4869,7 +4869,7 @@
   "lon": 139.870472,
   "ward": "葛飾区",
   "shutoko_km": 4.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "新柴又",
@@ -4881,7 +4881,7 @@
   "lon": 139.879361,
   "ward": "葛飾区",
   "shutoko_km": 4.71,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "四つ木入口"
  },
  {
   "station": "赤土小学校前",
@@ -4893,7 +4893,7 @@
   "lon": 139.769042,
   "ward": "荒川区",
   "shutoko_km": 1.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "熊野前",
@@ -4905,7 +4905,7 @@
   "lon": 139.769772,
   "ward": "荒川区",
   "shutoko_km": 1.26,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "足立小台",
@@ -4917,7 +4917,7 @@
   "lon": 139.770382,
   "ward": "足立区",
   "shutoko_km": 0.61,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "扇大橋",
@@ -4929,7 +4929,7 @@
   "lon": 139.770826,
   "ward": "足立区",
   "shutoko_km": 0.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "高野",
@@ -4941,7 +4941,7 @@
   "lon": 139.770699,
   "ward": "足立区",
   "shutoko_km": 0.9,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "江北",
@@ -4953,7 +4953,7 @@
   "lon": 139.770311,
   "ward": "足立区",
   "shutoko_km": 1.49,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "西新井大師西",
@@ -4965,7 +4965,7 @@
   "lon": 139.770084,
   "ward": "足立区",
   "shutoko_km": 1.7,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加賀入口"
  },
  {
   "station": "谷在家",
@@ -4977,7 +4977,7 @@
   "lon": 139.770052,
   "ward": "足立区",
   "shutoko_km": 1.12,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加賀入口"
  },
  {
   "station": "舎人公園",
@@ -4989,7 +4989,7 @@
   "lon": 139.770161,
   "ward": "足立区",
   "shutoko_km": 0.98,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加賀入口"
  },
  {
   "station": "舎人",
@@ -5001,7 +5001,7 @@
   "lon": 139.770116,
   "ward": "足立区",
   "shutoko_km": 0.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "足立入谷入口"
  },
  {
   "station": "見沼代親水公園",
@@ -5013,7 +5013,7 @@
   "lon": 139.770728,
   "ward": "足立区",
   "shutoko_km": 1.12,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新郷入口"
  },
  {
   "station": "三河島",
@@ -5025,7 +5025,7 @@
   "lon": 139.777392,
   "ward": "荒川区",
   "shutoko_km": 1.63,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "亀有",
@@ -5037,7 +5037,7 @@
   "lon": 139.848009,
   "ward": "葛飾区",
   "shutoko_km": 2.34,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "金町",
@@ -5049,7 +5049,7 @@
   "lon": 139.870696,
   "ward": "葛飾区",
   "shutoko_km": 4.14,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "加平入口"
  },
  {
   "station": "越中島",
@@ -5061,7 +5061,7 @@
   "lon": 139.792609,
   "ward": "江東区",
   "shutoko_km": 1.05,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "福住入口"
  },
  {
   "station": "潮見",
@@ -5072,8 +5072,8 @@
   "lat": 35.658924,
   "lon": 139.817197,
   "ward": "江東区",
-  "shutoko_km": 1.34,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.76,
+  "shutoko_name": "枝川出入口（位置は本線上の分岐点）"
  },
  {
   "station": "葛西臨海公園",
@@ -5085,7 +5085,7 @@
   "lon": 139.861599,
   "ward": "江戸川区",
   "shutoko_km": 0.33,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "葛西入口"
  },
  {
   "station": "新日本橋",
@@ -5097,7 +5097,7 @@
   "lon": 139.774194,
   "ward": "中央区",
   "shutoko_km": 0.34,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "馬喰町",
@@ -5109,7 +5109,7 @@
   "lon": 139.782435,
   "ward": "中央区",
   "shutoko_km": 0.71,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "本町入口"
  },
  {
   "station": "西大井",
@@ -5120,8 +5120,8 @@
   "lat": 35.60186,
   "lon": 139.721669,
   "ward": "品川区",
-  "shutoko_km": 2.05,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.72,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "大森",
@@ -5133,7 +5133,7 @@
   "lon": 139.727853,
   "ward": "大田区",
   "shutoko_km": 0.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "蒲田",
@@ -5145,7 +5145,7 @@
   "lon": 139.715352,
   "ward": "大田区",
   "shutoko_km": 2.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "羽田入口"
  },
  {
   "station": "北赤羽",
@@ -5157,7 +5157,7 @@
   "lon": 139.706017,
   "ward": "北区",
   "shutoko_km": 2.68,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "浮間舟渡",
@@ -5169,7 +5169,7 @@
   "lon": 139.69151,
   "ward": "北区",
   "shutoko_km": 2.01,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "志村入口"
  },
  {
   "station": "大崎広小路",
@@ -5192,8 +5192,8 @@
   "lat": 35.616206,
   "lon": 139.715077,
   "ward": "品川区",
-  "shutoko_km": 1.05,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 0.23,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "荏原中延",
@@ -5204,8 +5204,8 @@
   "lat": 35.609946,
   "lon": 139.712005,
   "ward": "品川区",
-  "shutoko_km": 1.79,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 0.92,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "長原",
@@ -5216,8 +5216,8 @@
   "lat": 35.602265,
   "lon": 139.697952,
   "ward": "大田区",
-  "shutoko_km": 3.13,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 2.41,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "洗足池",
@@ -5228,8 +5228,8 @@
   "lat": 35.599796,
   "lon": 139.691302,
   "ward": "大田区",
-  "shutoko_km": 3.71,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 3.04,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "石川台",
@@ -5240,8 +5240,8 @@
   "lat": 35.597132,
   "lon": 139.685495,
   "ward": "大田区",
-  "shutoko_km": 4.28,
-  "shutoko_name": "五反田入口"
+  "shutoko_km": 3.62,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "雪が谷大塚",
@@ -5252,8 +5252,8 @@
   "lat": 35.59199,
   "lon": 139.681041,
   "ward": "大田区",
-  "shutoko_km": 4.97,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 4.31,
+  "shutoko_name": "荏原出入口（位置は本線上の分岐点）"
  },
  {
   "station": "御嶽山",
@@ -5264,8 +5264,8 @@
   "lat": 35.585252,
   "lon": 139.682472,
   "ward": "大田区",
-  "shutoko_km": 4.82,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 4.74,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "久が原",
@@ -5277,7 +5277,7 @@
   "lon": 139.685654,
   "ward": "大田区",
   "shutoko_km": 4.61,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "千鳥町",
@@ -5289,7 +5289,7 @@
   "lon": 139.69158,
   "ward": "大田区",
   "shutoko_km": 4.3,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "池上",
@@ -5301,7 +5301,7 @@
   "lon": 139.703049,
   "ward": "大田区",
   "shutoko_km": 3.41,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "蓮沼",
@@ -5313,7 +5313,7 @@
   "lon": 139.70852,
   "ward": "大田区",
   "shutoko_km": 3.56,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "沼部",
@@ -5324,8 +5324,8 @@
   "lat": 35.582768,
   "lon": 139.673065,
   "ward": "大田区",
-  "shutoko_km": 5.69,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 5.53,
+  "shutoko_name": "戸越出入口（位置は本線上の分岐点）"
  },
  {
   "station": "鵜の木",
@@ -5337,7 +5337,7 @@
   "lon": 139.680574,
   "ward": "大田区",
   "shutoko_km": 5.16,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "下丸子",
@@ -5349,7 +5349,7 @@
   "lon": 139.685595,
   "ward": "大田区",
   "shutoko_km": 4.87,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "武蔵新田",
@@ -5361,7 +5361,7 @@
   "lon": 139.692479,
   "ward": "大田区",
   "shutoko_km": 4.47,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "矢口渡",
@@ -5373,7 +5373,7 @@
   "lon": 139.700259,
   "ward": "大田区",
   "shutoko_km": 4.23,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "鈴ケ森付近の入口"
  },
  {
   "station": "小村井",
@@ -5385,7 +5385,7 @@
   "lon": 139.827775,
   "ward": "墨田区",
   "shutoko_km": 1.92,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "向島入口"
  },
  {
   "station": "東あずま",
@@ -5397,7 +5397,7 @@
   "lon": 139.831808,
   "ward": "墨田区",
   "shutoko_km": 1.87,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "平井大橋入口"
  },
  {
   "station": "亀戸水神",
@@ -5408,8 +5408,8 @@
   "lat": 35.700085,
   "lon": 139.833533,
   "ward": "江東区",
-  "shutoko_km": 1.83,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.82,
+  "shutoko_name": "錦糸町入口"
  },
  {
   "station": "大師前",
@@ -5421,7 +5421,7 @@
   "lon": 139.781463,
   "ward": "足立区",
   "shutoko_km": 2.26,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "新桜台",
@@ -5433,7 +5433,7 @@
   "lon": 139.668621,
   "ward": "練馬区",
   "shutoko_km": 2.94,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "西池袋入口"
  },
  {
   "station": "三ノ輪橋",
@@ -5445,7 +5445,7 @@
   "lon": 139.791575,
   "ward": "荒川区",
   "shutoko_km": 1.56,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "荒川一中前",
@@ -5457,7 +5457,7 @@
   "lon": 139.78893,
   "ward": "荒川区",
   "shutoko_km": 1.64,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "荒川区役所前",
@@ -5469,7 +5469,7 @@
   "lon": 139.786458,
   "ward": "荒川区",
   "shutoko_km": 1.72,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "荒川二丁目",
@@ -5481,7 +5481,7 @@
   "lon": 139.784664,
   "ward": "荒川区",
   "shutoko_km": 2.12,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "入谷入口"
  },
  {
   "station": "荒川七丁目",
@@ -5493,7 +5493,7 @@
   "lon": 139.78414,
   "ward": "荒川区",
   "shutoko_km": 2.26,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "町屋駅前",
@@ -5505,7 +5505,7 @@
   "lon": 139.780959,
   "ward": "荒川区",
   "shutoko_km": 2.06,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "町屋二丁目",
@@ -5517,7 +5517,7 @@
   "lon": 139.776754,
   "ward": "荒川区",
   "shutoko_km": 1.84,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "東尾久三丁目",
@@ -5529,7 +5529,7 @@
   "lon": 139.774083,
   "ward": "荒川区",
   "shutoko_km": 1.6,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "宮ノ前",
@@ -5541,7 +5541,7 @@
   "lon": 139.765247,
   "ward": "荒川区",
   "shutoko_km": 1.22,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "小台",
@@ -5553,7 +5553,7 @@
   "lon": 139.762029,
   "ward": "荒川区",
   "shutoko_km": 1.29,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "扇大橋入口"
  },
  {
   "station": "荒川遊園地前",
@@ -5565,7 +5565,7 @@
   "lon": 139.757911,
   "ward": "荒川区",
   "shutoko_km": 1.47,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "荒川車庫前",
@@ -5577,7 +5577,7 @@
   "lon": 139.752713,
   "ward": "荒川区",
   "shutoko_km": 1.03,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "梶原",
@@ -5589,7 +5589,7 @@
   "lon": 139.747847,
   "ward": "北区",
   "shutoko_km": 0.66,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "栄町",
@@ -5601,7 +5601,7 @@
   "lon": 139.742254,
   "ward": "北区",
   "shutoko_km": 0.48,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "王子駅前",
@@ -5612,8 +5612,8 @@
   "lat": 35.752741,
   "lon": 139.738261,
   "ward": "北区",
-  "shutoko_km": 0.48,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.47,
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "飛鳥山",
@@ -5625,7 +5625,7 @@
   "lon": 139.7374,
   "ward": "北区",
   "shutoko_km": 0.73,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "滝野川一丁目",
@@ -5637,7 +5637,7 @@
   "lon": 139.735399,
   "ward": "北区",
   "shutoko_km": 1.09,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "王子南入口"
  },
  {
   "station": "西ケ原四丁目",
@@ -5649,7 +5649,7 @@
   "lon": 139.732939,
   "ward": "北区",
   "shutoko_km": 0.96,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "新庚申塚",
@@ -5661,7 +5661,7 @@
   "lon": 139.730634,
   "ward": "豊島区",
   "shutoko_km": 0.97,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "庚申塚",
@@ -5673,7 +5673,7 @@
   "lon": 139.729722,
   "ward": "豊島区",
   "shutoko_km": 1.08,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "新板橋入口"
  },
  {
   "station": "巣鴨新田",
@@ -5684,8 +5684,8 @@
   "lat": 35.735513,
   "lon": 139.727743,
   "ward": "豊島区",
-  "shutoko_km": 0.92,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 1.02,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "大塚駅前",
@@ -5696,8 +5696,8 @@
   "lat": 35.731448,
   "lon": 139.72926,
   "ward": "豊島区",
-  "shutoko_km": 0.79,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.88,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "向原",
@@ -5708,8 +5708,8 @@
   "lat": 35.729041,
   "lon": 139.725093,
   "ward": "豊島区",
-  "shutoko_km": 0.38,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.45,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "東池袋四丁目",
@@ -5720,8 +5720,8 @@
   "lat": 35.725274,
   "lon": 139.72017,
   "ward": "豊島区",
-  "shutoko_km": 0.45,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.4,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "都電雑司ケ谷",
@@ -5732,8 +5732,8 @@
   "lat": 35.724199,
   "lon": 139.717931,
   "ward": "豊島区",
-  "shutoko_km": 0.63,
-  "shutoko_name": "名称なし"
+  "shutoko_km": 0.55,
+  "shutoko_name": "東池袋入口"
  },
  {
   "station": "鬼子母神前",
@@ -5745,7 +5745,7 @@
   "lon": 139.714857,
   "ward": "豊島区",
   "shutoko_km": 0.95,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "学習院下",
@@ -5757,7 +5757,7 @@
   "lon": 139.712521,
   "ward": "豊島区",
   "shutoko_km": 1.22,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  },
  {
   "station": "面影橋",
@@ -5769,6 +5769,6 @@
   "lon": 139.714259,
   "ward": "新宿区",
   "shutoko_km": 1.24,
-  "shutoko_name": "名称なし"
+  "shutoko_name": "護国寺入口"
  }
 ]
