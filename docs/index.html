@@ -75,6 +75,8 @@ header{position:relative;z-index:1000;background:var(--bg)}
 #map.drawing{cursor:crosshair;touch-action:none}
 button.on{background:var(--ink);color:var(--bg)}
 header,#side{zoom:var(--z,1)}
+.outtog{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--chip);font-weight:700;font-size:13px;min-height:36px;padding:4px 14px}
+#outbox.shut #outBody{display:none}
 </style>
 </head>
 <body>
@@ -95,8 +97,10 @@ header,#side{zoom:var(--z,1)}
 <main>
 <div id="side">
 <div class="count"><span id="count"></span><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="fBounds"> 地図の表示範囲だけ</label><button type="button" id="lasso">囲んで選ぶ</button><button type="button" id="lassoClear" hidden>囲みを解除</button><label style="margin-left:auto">並び <select id="sort"><option value="new">新着順</option><option value="rent">家賃が安い順</option><option value="nb">日本橋に近い順</option><option value="sk">首都高に近い順</option><option value="area">広い順</option><option value="age">築浅順</option></select></label></div>
+<div id="outbox"><button type="button" id="outToggle" class="outtog" aria-expanded="true">▼ 出力・気になる物件</button><div id="outBody">
 <div class="selbar"><span>一覧を出力</span><button type="button" id="listCopy">コピー</button><button type="button" id="listCsv" class="primary">CSV保存</button></div>
 <div class="selbar"><span>気になる物件 <b id="selN">0</b>件</span><button type="button" id="selAll">表示中を全選択</button><button type="button" id="selNone">全解除</button><button type="button" id="copy" disabled>コピー</button><button type="button" id="csv" disabled class="primary">CSV保存</button></div>
+</div></div>
 <div id="list"></div>
 </div>
 <div id="split" role="separator" aria-label="一覧と地図の境目（ドラッグで広さを変更）" tabindex="0"></div>
@@ -200,9 +204,11 @@ document.querySelectorAll('.ftitle').forEach(b=>{const g=b.closest('.fgroup'),k=
   set(FG[k]!==false);
   b.addEventListener('click',()=>{const open=g.classList.contains('shut');set(open);FG[k]=open;store.set('fgroups',FG);setTimeout(()=>map.invalidateSize(),50)})});
 // 文字サイズ（中＝現在の大きさ。地図以外の部分だけ拡大縮小）
-const ZOOM={s:.88,m:1,l:1.15};
-function applyFont(v){document.documentElement.style.setProperty('--z',ZOOM[v]||1);store.set('font',v);setTimeout(()=>map.invalidateSize(),50)}
-$('fFont').value=store.get('font','m');applyFont($('fFont').value);
+const PHONE=window.matchMedia('(max-width:700px)');
+const zoomOf=v=>(PHONE.matches?{s:.78,m:.88,l:1}:{s:.88,m:1,l:1.15})[v]||1;
+function applyFont(v){document.documentElement.style.setProperty('--z',zoomOf(v));store.set('font2',v);setTimeout(()=>map.invalidateSize(),50)}
+$('fFont').value=store.get('font2','m');applyFont($('fFont').value);
+PHONE.addEventListener('change',()=>applyFont($('fFont').value));
 $('fFont').addEventListener('change',()=>applyFont($('fFont').value));
 // 一覧と地図の境目をドラッグして広さを変える
 (()=>{const sp=$('split'),mainEl=document.querySelector('main');let on=false;
@@ -219,6 +225,10 @@ $('fFont').addEventListener('change',()=>applyFont($('fFont').value));
   sp.addEventListener('keydown',e=>{const r=mainEl.getBoundingClientRect(),st=40;if(narrow()){const cur=saved.h||r.height*.46;if(e.key==='ArrowUp'||e.key==='ArrowDown'){move(0,r.top+cur+(e.key==='ArrowDown'?st:-st));store.set('split',saved);e.preventDefault()}}else{const cur=saved.w||420;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){move(r.left+cur+(e.key==='ArrowRight'?st:-st),0);store.set('split',saved);e.preventDefault()}}});
   sp.addEventListener('dblclick',()=>{saved.w=saved.h=0;mainEl.style.removeProperty('--listw');mainEl.style.removeProperty('--maph');store.set('split',{});map.invalidateSize()});
 })();
+// 出力・気になる物件の欄をまとめて開閉（スマホは初期状態で閉じる）
+(()=>{const box=$('outbox'),b=$('outToggle');const set=open=>{box.classList.toggle('shut',!open);b.setAttribute('aria-expanded',open);b.textContent=(open?'▼ ':'▶ ')+'出力・気になる物件'+(open?'':`（気になる ${SEL.size}件）`)};
+  set(store.get('outOpen',!PHONE.matches));b.addEventListener('click',()=>{const open=box.classList.contains('shut');set(open);store.set('outOpen',open)});
+  const _s=saveSel;saveSel=function(){_s();if(box.classList.contains('shut'))set(false)}})();
 $('ftoggle').addEventListener('click',()=>{const f=$('filters');f.classList.toggle('closed');$('ftoggle').textContent=f.classList.contains('closed')?'絞り込み ▼':'絞り込み ▲';setTimeout(()=>map.invalidateSize(),50)});
 $('wardBtn').addEventListener('click',()=>{$('wardPanel').classList.toggle('open');render();setTimeout(()=>map.invalidateSize(),50)});
 $('wAll').addEventListener('click',()=>{WSEL=new Set(WARDS);store.set('wsel',[...WSEL]);render()});
