@@ -37,7 +37,10 @@ input[type=checkbox]{width:20px;height:20px}
 .panel{display:none;flex-basis:100%;flex-wrap:wrap;gap:6px;padding:6px 0;border-top:1px dashed var(--line)}
 .panel.open{display:flex}
 .panel label{min-height:40px}
-main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height:0}
+main{display:grid;grid-template-columns:minmax(0,var(--listw,420px)) 12px minmax(0,1fr);min-height:0}
+#split{background:var(--chip);cursor:col-resize;touch-action:none;display:grid;place-items:center;user-select:none}
+#split::after{content:"";width:4px;height:44px;border-radius:2px;background:var(--mute);opacity:.6}
+#split:hover::after,#split.drag::after{opacity:1;background:var(--ink)}
 #side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
 .count{padding:8px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .count select{min-height:32px;font-size:14px}
@@ -61,13 +64,14 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height
 #loading{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);z-index:600;background:var(--bg)}
 .leaflet-popup-content{font:13px/1.55 "Manrope","Noto Sans JP",sans-serif;min-width:230px}
 .leaflet-popup-content b.pp{font-size:16px}
-@media(max-width:899px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) minmax(0,1fr)}#mapwrap{order:-1}#side{border-right:0;border-top:1px solid var(--line)}}
+@media(max-width:899px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,var(--maph,46%)) 14px minmax(0,1fr)}#mapwrap{order:-1}#split{order:0;cursor:row-resize}#split::after{width:44px;height:4px}#side{order:1;border-right:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 header{position:relative;z-index:1000;background:var(--bg)}
 @media(max-width:700px),(max-height:500px) and (pointer:coarse){.ftitle{width:100%;font-size:12px}.filters{gap:6px;max-height:calc(100dvh - 110px)}.fgroup{gap:6px}.filters label{font-size:12.5px;padding:3px 8px;min-height:38px;gap:4px}.filters select,.filters input[type=number],.filters input[type=search]{font-size:14px;padding:3px 6px;min-height:32px}.filters input[type=number]{width:4em}.filters button{font-size:13px;min-height:36px;padding:4px 12px}h1{font-size:17px}.upd{font-size:11.5px}.panel label{min-height:34px}}
 #lassoHint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:700;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;max-width:90%;text-align:center}
 #map.drawing{cursor:crosshair;touch-action:none}
 button.on{background:var(--ink);color:var(--bg)}
+header,#side{zoom:var(--z,1)}
 </style>
 </head>
 <body>
@@ -82,7 +86,7 @@ button.on{background:var(--ink);color:var(--bg)}
 <div class="panel" id="wardPanel"><button type="button" id="wAll">全選択</button><button type="button" id="wNone">全解除</button><span id="wardList" style="display:contents"></span></div></div>
 <div class="fgroup"><button type="button" class="ftitle" data-g="アクセス" aria-expanded="true">▼ アクセス</button><label>駅徒歩 <input id="fWalk" type="number" min="1" max="10" step="1" value="10">分以内</label><label>日本橋まで <select id="fNb"><option value="30">30分以内</option><option value="25">25分以内</option><option value="20">20分以内</option><option value="15">15分以内</option><option value="10">10分以内</option></select></label><label>日本橋まで乗換 <select id="fTr"><option value="9">すべて</option><option value="0">乗換なし</option><option value="1">1回以内</option><option value="2">2回以内</option></select></label><label>首都高入口まで <select id="fSk"><option value="3" selected>3km以内</option><option value="2.5">2.5km以内</option><option value="2">2km以内</option><option value="1.5">1.5km以内</option><option value="1">1km以内</option><option value="99">指定なし</option></select></label></div>
 <div class="fgroup"><button type="button" class="ftitle" data-g="間取り" aria-expanded="true">▼ 間取り</button><label>間取り <select id="fMadori"><option value="">すべて</option><option value="1LDK">1LDK</option><option value="2D">2K・2DK</option><option value="2LDK" selected>2LDK</option><option value="2LDK+">2LDK以上</option><option value="3LDK">3LDK</option><option value="4+">4部屋以上</option></select></label><label>LDK <input id="fLdk" type="number" min="0" max="40" step="0.5" placeholder="--">帖以上</label><label>一番大きい部屋（LDK除く） <input id="fRoomMax" type="number" min="0" max="30" step="0.5" placeholder="--">帖以上</label></div>
-<div class="fgroup"><button type="button" class="ftitle" data-g="表示" aria-expanded="true">▼ 表示</button><label>物件名 <input id="fName" type="search" placeholder="名前で検索（他の条件は無視）" style="width:12em"></label><label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label><label>掲載 <select id="fStatus"><option value="live" selected>掲載中</option><option value="pending">直近で見つからない</option><option value="ended">掲載終了</option><option value="all">すべて</option></select></label><label>ピン色 <select id="fColor"><option value="age">築年数</option><option value="rent">家賃</option></select></label><button type="button" id="reset">条件を初期値に戻す</button></div>
+<div class="fgroup"><button type="button" class="ftitle" data-g="表示" aria-expanded="true">▼ 表示</button><label>物件名 <input id="fName" type="search" placeholder="名前で検索（他の条件は無視）" style="width:12em"></label><label>追加日 <select id="fNew"><option value="run1">今回追加</option><option value="run2">前回以降追加</option><option value="run3">前々回以降追加</option><option value="d0">今日追加</option><option value="d1">前日以降追加</option><option value="d2">前々日以降追加</option><option value="d6">7日以内追加</option><option value="" selected>フィルターなし</option></select></label><label>掲載 <select id="fStatus"><option value="live" selected>掲載中</option><option value="pending">直近で見つからない</option><option value="ended">掲載終了</option><option value="all">すべて</option></select></label><label>ピン色 <select id="fColor"><option value="age">築年数</option><option value="rent">家賃</option></select></label><label>文字サイズ <select id="fFont"><option value="s">小</option><option value="m" selected>中</option><option value="l">大</option></select></label><button type="button" id="reset">条件を初期値に戻す</button></div>
 </div>
 </header>
 <main>
@@ -92,6 +96,7 @@ button.on{background:var(--ink);color:var(--bg)}
 <div class="selbar"><span>気になる物件 <b id="selN">0</b>件</span><button type="button" id="selAll">表示中を全選択</button><button type="button" id="selNone">全解除</button><button type="button" id="copy" disabled>コピー</button><button type="button" id="csv" disabled class="primary">CSV保存</button></div>
 <div id="list"></div>
 </div>
+<div id="split" role="separator" aria-label="一覧と地図の境目（ドラッグで広さを変更）" tabindex="0"></div>
 <div id="mapwrap"><div id="map"></div><div id="lassoHint" hidden>地図の上を指でなぞって、物件を探したい範囲を囲んでください</div><div class="legend" id="legend"></div><div id="loading">物件データを読み込み中…</div></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -166,7 +171,7 @@ let POLY=null,polyLayer=null,drawing=false,pts=[],live=null;
 const mapEl=document.getElementById('map');
 function stopDraw(){drawing=false;mapEl.classList.remove('drawing');map.dragging.enable();map.touchZoom.enable();map.doubleClickZoom.enable();$('lassoHint').hidden=true;$('lasso').classList.remove('on');$('lasso').textContent='囲んで選ぶ'}
 $('lasso').addEventListener('click',()=>{if(drawing){stopDraw();return}drawing=true;pts=[];mapEl.classList.add('drawing');map.dragging.disable();map.touchZoom.disable();map.doubleClickZoom.disable();$('lassoHint').hidden=false;$('lasso').classList.add('on');$('lasso').textContent='やめる'});
-mapEl.addEventListener('pointerdown',e=>{if(!drawing)return;e.preventDefault();mapEl.setPointerCapture(e.pointerId);pts=[map.mouseEventToLatLng(e)];if(live)map.removeLayer(live);live=L.polyline(pts,{color:'#101418',weight:3,dashArray:'6 6'}).addTo(map)});
+mapEl.addEventListener('pointerdown',e=>{if(!drawing)return;e.preventDefault();try{mapEl.setPointerCapture(e.pointerId)}catch(_){}pts=[map.mouseEventToLatLng(e)];if(live)map.removeLayer(live);live=L.polyline(pts,{color:'#101418',weight:3,dashArray:'6 6'}).addTo(map)});
 mapEl.addEventListener('pointermove',e=>{if(!drawing||!pts.length||!live)return;e.preventDefault();pts.push(map.mouseEventToLatLng(e));live.setLatLngs(pts)});
 mapEl.addEventListener('pointerup',e=>{if(!drawing||!pts.length)return;if(live){map.removeLayer(live);live=null}
   if(pts.length<3){pts=[];return}
@@ -191,6 +196,26 @@ document.querySelectorAll('.ftitle').forEach(b=>{const g=b.closest('.fgroup'),k=
   const set=open=>{g.classList.toggle('shut',!open);b.setAttribute('aria-expanded',open);b.textContent=(open?'▼ ':'▶ ')+k};
   set(FG[k]!==false);
   b.addEventListener('click',()=>{const open=g.classList.contains('shut');set(open);FG[k]=open;store.set('fgroups',FG);setTimeout(()=>map.invalidateSize(),50)})});
+// 文字サイズ（中＝現在の大きさ。地図以外の部分だけ拡大縮小）
+const ZOOM={s:.88,m:1,l:1.15};
+function applyFont(v){document.documentElement.style.setProperty('--z',ZOOM[v]||1);store.set('font',v);setTimeout(()=>map.invalidateSize(),50)}
+$('fFont').value=store.get('font','m');applyFont($('fFont').value);
+$('fFont').addEventListener('change',()=>applyFont($('fFont').value));
+// 一覧と地図の境目をドラッグして広さを変える
+(()=>{const sp=$('split'),mainEl=document.querySelector('main');let on=false;
+  const narrow=()=>window.matchMedia('(max-width:899px)').matches;
+  const saved=store.get('split',{});if(saved.w)mainEl.style.setProperty('--listw',saved.w+'px');if(saved.h)mainEl.style.setProperty('--maph',saved.h+'px');
+  const move=(x,y)=>{const r=mainEl.getBoundingClientRect();
+    if(narrow()){const h=Math.max(120,Math.min(r.height-140,y-r.top));mainEl.style.setProperty('--maph',h+'px');saved.h=Math.round(h)}
+    else{const w=Math.max(260,Math.min(r.width-240,x-r.left));mainEl.style.setProperty('--listw',w+'px');saved.w=Math.round(w)}
+    map.invalidateSize()};
+  sp.addEventListener('pointerdown',e=>{on=true;sp.classList.add('drag');try{sp.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  sp.addEventListener('pointermove',e=>{if(on)move(e.clientX,e.clientY)});
+  const end=()=>{if(!on)return;on=false;sp.classList.remove('drag');store.set('split',saved);map.invalidateSize()};
+  sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
+  sp.addEventListener('keydown',e=>{const r=mainEl.getBoundingClientRect(),st=40;if(narrow()){const cur=saved.h||r.height*.46;if(e.key==='ArrowUp'||e.key==='ArrowDown'){move(0,r.top+cur+(e.key==='ArrowDown'?st:-st));store.set('split',saved);e.preventDefault()}}else{const cur=saved.w||420;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){move(r.left+cur+(e.key==='ArrowRight'?st:-st),0);store.set('split',saved);e.preventDefault()}}});
+  sp.addEventListener('dblclick',()=>{saved.w=saved.h=0;mainEl.style.removeProperty('--listw');mainEl.style.removeProperty('--maph');store.set('split',{});map.invalidateSize()});
+})();
 $('ftoggle').addEventListener('click',()=>{const f=$('filters');f.classList.toggle('closed');$('ftoggle').textContent=f.classList.contains('closed')?'絞り込み ▼':'絞り込み ▲';setTimeout(()=>map.invalidateSize(),50)});
 $('wardBtn').addEventListener('click',()=>{$('wardPanel').classList.toggle('open');render();setTimeout(()=>map.invalidateSize(),50)});
 $('wAll').addEventListener('click',()=>{WSEL=new Set(WARDS);store.set('wsel',[...WSEL]);render()});
