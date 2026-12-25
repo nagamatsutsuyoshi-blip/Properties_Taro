@@ -254,14 +254,14 @@ def ward_of(addr):
     m = re.match(r'(?:東京都)?(.+?区)', z2h(addr or '')); return m.group(1) if m else ''
 
 # ---------------- 更新 ----------------
-def slot_idx(dt):
-    hm = dt.hour * 60 + dt.minute
-    return 1 if hm < 15 * 60 else (2 if hm < 19 * 60 else 3)
+def slot_idx(dt, history=()):
+    # その日の何回目の更新か（GitHub の実行が遅れても実際の回数で数える）
+    return 1 + sum(1 for x in history if str(x).startswith(dt.strftime('%Y-%m-%d')))
 
 def main():
     master = load(P('data', 'master.json'), {})
     state = load(P('data', 'state.json'), {'history': []})
-    run_id = NOW.strftime('%Y-%m-%d %H:%M'); idx = slot_idx(NOW)
+    run_id = NOW.strftime('%Y-%m-%d %H:%M'); idx = slot_idx(NOW, state.get('history', []))
     full = (state.get('last_full') != TODAY) or ('--full' in sys.argv)   # その日の最初の回は全件、2回目以降は新着のみ
     log(f"更新開始（{TODAY} {idx}回目・{'全件取得' if full else '新着のみ取得'}）")
     found = []

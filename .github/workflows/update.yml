@@ -2,10 +2,11 @@ name: 物件リスト更新
 
 on:
   schedule:
-    # 日本時間 11:30 / 15:00 / 19:00（GitHub の時刻は UTC。混雑時は数十分遅れることがあります）
-    - cron: '30 2 * * *'
-    - cron: '0 6 * * *'
-    - cron: '0 10 * * *'
+    # 日本時間 9:17 / 12:47 / 16:47（GitHub の時刻は UTC）
+    # 混雑時は数時間遅れることがあるため、早めかつ混みにくい半端な分に設定
+    - cron: '17 0 * * *'
+    - cron: '47 3 * * *'
+    - cron: '47 7 * * *'
   workflow_dispatch:      # 「Run workflow」ボタンで手動実行
     inputs:
       full:
